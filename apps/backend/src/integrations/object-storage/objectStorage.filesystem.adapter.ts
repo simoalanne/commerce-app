@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, resolve, sep } from "node:path";
 
@@ -9,8 +9,6 @@ import type {
   PutObjectInput,
 } from "./objectStorage.provider.ts";
 
-const uploadUrlExpiresInSeconds = 15 * 60;
-
 // Matches the "/storage/*" route key below.
 const filesystemStoragePathPrefix = "/storage/";
 
@@ -18,14 +16,11 @@ type ObjectMeta = { contentType: string; cacheControl?: string };
 
 /**
  * Local development storage: objects are files under `rootDir`, served and
- * uploaded through the backend's own `/storage/*` routes. Upload URLs are
- * signed like R2's presigned URLs, with a per-process secret, so an upload
- * URL stops working when the server restarts.
+ * uploaded through the backend's own `/storage/*` routes.
  */
 export class FilesystemObjectStorageProvider implements ObjectStorageProvider {
   private readonly rootDir: string;
   private readonly baseUrl: string;
-  private readonly secret = randomBytes(32);
 
   constructor({ rootDir, publicBaseUrl }: { rootDir: string; publicBaseUrl: string }) {
     this.rootDir = resolve(rootDir);
@@ -40,33 +35,16 @@ export class FilesystemObjectStorageProvider implements ObjectStorageProvider {
     return path;
   }
 
-  private sign(objectKey: string, contentType: string, contentLength: number, expires: number) {
-    return createHmac("sha256", this.secret)
-      .update(`${objectKey}\n${contentType}\n${contentLength}\n${expires}`)
-      .digest("hex");
-  }
-
-  async getPresignedUrl({
-    contentType,
-    contentLength,
-  }: GetPresignedUrlInput): Promise<GetPresignedUrlResult> {
+  async getPresignedUrl({ contentType }: GetPresignedUrlInput): Promise<GetPresignedUrlResult> {
     const objectKey = `images/${randomUUID()}`;
-    const expires = Math.floor(Date.now() / 1000) + uploadUrlExpiresInSeconds;
-    const uploadUrl = new URL(objectKey, this.baseUrl);
-    uploadUrl.searchParams.set("length", String(contentLength));
-    uploadUrl.searchParams.set("expires", String(expires));
-    uploadUrl.searchParams.set(
-      "signature",
-      this.sign(objectKey, contentType, contentLength, expires),
-    );
+    const url = this.getPublicUrl(objectKey);
 
     return {
       objectKey,
-      uploadUrl: uploadUrl.toString(),
-      publicUrl: this.getPublicUrl(objectKey),
+      uploadUrl: url,
+      publicUrl: url,
       uploadMethod: "PUT",
       uploadHeaders: { "Content-Type": contentType },
-      expiresAt: new Date(expires * 1000).toISOString(),
     };
   }
 
@@ -133,31 +111,17 @@ export class FilesystemObjectStorageProvider implements ObjectStorageProvider {
         },
 
         PUT: async (request: Request) => {
-          const url = new URL(request.url);
           const objectKey = objectKeyOf(request);
-          const contentType = request.headers.get("content-type") ?? "";
-          const contentLength = Number(url.searchParams.get("length"));
-          const expires = Number(url.searchParams.get("expires"));
-          const signature = Buffer.from(url.searchParams.get("signature") ?? "", "hex");
-          const expected = Buffer.from(
-            this.sign(objectKey, contentType, contentLength, expires),
-            "hex",
-          );
-
-          if (
-            signature.length !== expected.length ||
-            !timingSafeEqual(signature, expected) ||
-            expires < Date.now() / 1000
-          ) {
-            return new Response("Forbidden", { status: 403, headers: corsHeaders });
+          try {
+            this.pathFor(objectKey);
+          } catch {
+            return new Response("Not Found", { status: 404, headers: corsHeaders });
           }
-
-          const body = new Uint8Array(await request.arrayBuffer());
-          if (body.byteLength !== contentLength) {
-            return new Response("Content length mismatch", { status: 400, headers: corsHeaders });
-          }
-
-          await this.putObject({ objectKey, body, contentType });
+          await this.putObject({
+            objectKey,
+            body: new Uint8Array(await request.arrayBuffer()),
+            contentType: request.headers.get("content-type") ?? "application/octet-stream",
+          });
           return new Response(null, { status: 200, headers: corsHeaders });
         },
       },

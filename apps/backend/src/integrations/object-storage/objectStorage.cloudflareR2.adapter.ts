@@ -79,7 +79,6 @@ export class CloudflareR2ObjectStorageProvider implements ObjectStorageProvider 
       uploadHeaders: {
         "Content-Type": contentType,
       },
-      expiresAt: new Date(Date.now() + uploadUrlExpiresInSeconds * 1000).toISOString(),
     };
   }
 

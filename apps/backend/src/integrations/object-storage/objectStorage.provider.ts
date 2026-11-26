@@ -20,7 +20,6 @@ export type GetPresignedUrlResult = {
   publicUrl: string;
   uploadMethod: "PUT";
   uploadHeaders: Record<string, string>;
-  expiresAt: string;
 };
 
 export type PutObjectInput = {
