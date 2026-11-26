@@ -7,6 +7,7 @@ The project is a general commerce core: catalog, cart, checkout, orders, refunds
 - **Own the contract and the data; depend on libraries, not platforms.** Platforms that own the data model or the API (hosted auth, commerce engines, hosted CMS) get replaced or avoided. In-process libraries are fine.
 - **One vertical slice at a time.** Each change ends with a green `pnpm check`.
 - **No compatibility work.** Nothing is deployed, so schema changes go straight through and there is no data to migrate.
+- **Any business, set up in the dashboard.** The operator provides infrastructure through environment variables; everything about how the business runs is a store setting the merchant edits, without touching code or the deployment. Choices that fit only the original single business (constants, env vars, hard-coded copy) get moved there when found.
 
 ## Decisions
 
@@ -15,13 +16,11 @@ The project is a general commerce core: catalog, cart, checkout, orders, refunds
 - **Job queue:** pg-boss.
 - **Test runner:** Vitest with its default setup.
 
-## Better Auth
+## Next
 
-- Users move into the database. Better Auth's user table replaces `User.clerk_id` as the identity key, and most of the `AuthProvider` interface becomes plain queries.
-- Better Auth's handler mounts as a plain Bun route at `/api/auth/*`, next to the webhooks. Add it to the AGENTS.md exceptions.
-- Keep header-based auth with the bearer plugin, so the rest-rpc clients and the store's server-side client barely change.
-- Store: the custom sign-in, sign-up and Google flows switch to Better Auth's client. Dashboard: a new login page and a replacement for Clerk's `UserProfile`.
-- New owned flows: email verification and password reset (through the email integration), and the admin role (admin plugin or an own role column, replacing Clerk metadata in `grantAdmin`).
+- **Configuration** (`configuration.md`): operator config parsed once in a composition root, dependencies built explicitly and passed to routes, jobs and webhooks, `NODE_ENV` out of app code; merchant settings (store profile, currency, VAT, locales, email sender, order timings, payment providers with encrypted credentials) in the database and the dashboard. Before Better Auth.
+- **Better Auth** (`better-auth.md`): users, sessions and credentials in our database, bearer tokens to the frontends, email OTP verification and reset, Google through ID tokens, admins in the existing `admin_account` table. Guest orders stop being linked to accounts by email.
+- **Guest order access** (`guest-order-access.md`): per-link, hashed, scoped and expiring order access tokens replace the order's `claimToken`, plus "Find my order". Independent of Better Auth.
 
 ## Review Of Own Abstractions
 
@@ -45,9 +44,9 @@ Search keeps a separate `product_search_document` table per product and locale, 
 
 ## Later
 
-The Better Auth swap, the TanStack Start store on the dashboard's shadcn components (replacing tag invalidation jobs, `nextCache`, next-intl and the `next/image` loader), the search review, the commerce extensions (vendor features, variants, simulated shipping), payments with both Stripe and Paytrail selectable in the store, and AI features (rest-rpc contracts as agent tools, a dashboard agent, an MCP server for the store).
+An explicit "add to my account" for guest orders, the TanStack Start store on the dashboard's shadcn components (replacing tag invalidation jobs, `nextCache`, next-intl and the `next/image` loader), the search review, the commerce extensions (vendor features, variants, simulated shipping), payments with both Stripe and Paytrail selectable in the store, and AI features (rest-rpc contracts as agent tools, a dashboard agent, an MCP server for the store).
 
 ## Open Decisions
 
 - Project name (`Acme` is a placeholder, one token to swap globally)
-- Better Auth admin role: plugin or own column
+- User name fields: Better Auth's single `name`, or `firstName` / `lastName` as additional fields
