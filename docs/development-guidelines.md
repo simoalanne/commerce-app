@@ -22,15 +22,12 @@ pnpm typecheck  # typecheck every workspace
 
 `oxlint` and `oxfmt` also take paths, for example `pnpm oxlint --fix apps/online-store/src/path/to/file.tsx`.
 
-CI (`.github/workflows/ci.yml`) runs `pnpm check`, the dashboard build and the unit tests. Integration tests are not in CI yet because they need a database.
+CI (`.github/workflows/ci.yml`) runs `pnpm check`, the dashboard build, and the unit and integration tests.
 
 ## Database
 
 The backend uses PostgreSQL through Drizzle, selected with `DATABASE_URL`. There are no migrations: schema changes are applied with `drizzle-kit push` (`pnpm db:push`). Search needs the `pg_trgm` extension, which `db:push` does not create.
 
-`compose.yaml` in the repo root runs two local databases:
+`compose.yaml` in the repo root runs the development database: `postgresql://postgres:postgres@localhost:5432/acme_dev`.
 
-- development: `postgresql://postgres:postgres@localhost:5432/acme_dev`
-- test, used by the backend integration tests: `postgresql://postgres:postgres@localhost:5433/acme_test`
-
-Backend tests run on Vitest (`pnpm --filter backend test:unit` / `test:integration`); scripts run on Bun. Integration tests need the test database running with the current schema (`pnpm --filter backend test:db:init`).
+Backend tests run on Vitest (`pnpm --filter backend test:unit` / `test:integration`); scripts run on Bun. Integration tests start their own database in Docker with Testcontainers, push the current schema to it and remove it afterwards, so they only need Docker running.

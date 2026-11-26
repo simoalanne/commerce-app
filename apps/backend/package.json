@@ -14,7 +14,6 @@
     "./contracts/*": "./generated/contracts/*"
   },
   "scripts": {
-    "test:db:init": "DATABASE_URL=postgresql://postgres:postgres@localhost:5433/acme_test drizzle-kit push --force",
     "test": "vitest run",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
@@ -53,6 +52,7 @@
     "winston": "^3.19.0"
   },
   "devDependencies": {
+    "@testcontainers/postgresql": "^12.2.2",
     "@types/bun": "^1.4.5",
     "@types/pdfmake": "^0.3.3",
     "@types/pg": "^8.23.1",

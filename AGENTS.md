@@ -45,7 +45,7 @@ Built with [rest-rpc](https://rest-rpc.vercel.app/llms.txt): the backend owns th
 
 - Drizzle 1.0 with node-postgres. Schema in `src/db/schema.ts`, relations in `src/db/relations.ts`.
 - In relational queries an `undefined` filter value (or `where: undefined`) throws at runtime, and `null` is not `IS NULL`.
-- No migrations: apply schema changes with `pnpm --filter backend db:push` (`test:db:init` for the test database).
+- No migrations: apply schema changes with `pnpm --filter backend db:push`. Integration tests start their own database (Docker) with the current schema.
 
 ## Code
 

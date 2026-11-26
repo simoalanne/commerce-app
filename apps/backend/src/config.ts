@@ -68,22 +68,10 @@ const DeploymentEnvSchema = RuntimeEnvSchema.extend({
 const mapErrorIssues = (issues: z.core.$ZodIssue[]) =>
   issues.map((issue) => issue.path[0].toString());
 
-// The compose development database; the test runner overrides it below.
+// The compose development database by default.
 process.env.DATABASE_URL ??= "postgresql://postgres:postgres@localhost:5432/acme_dev";
 
-// Vitest sets VITEST in every worker.
-const isTestRunner = Boolean(process.env.VITEST);
-
-const envToUse = isTestRunner
-  ? {
-      DATABASE_URL: "postgresql://postgres:postgres@localhost:5433/acme_test",
-      JWT_SECRET: "test-secret",
-      LOG_LEVEL: "none",
-      NODE_ENV: "test",
-    }
-  : process.env;
-
-const runtimeResult = RuntimeEnvSchema.safeParse(envToUse);
+const runtimeResult = RuntimeEnvSchema.safeParse(process.env);
 
 if (!runtimeResult.success) {
   console.error(
@@ -94,7 +82,7 @@ if (!runtimeResult.success) {
 }
 
 if (runtimeResult.data.NODE_ENV === "staging" || runtimeResult.data.NODE_ENV === "production") {
-  const deploymentResult = DeploymentEnvSchema.safeParse(envToUse);
+  const deploymentResult = DeploymentEnvSchema.safeParse(process.env);
 
   if (!deploymentResult.success) {
     console.error(
@@ -107,7 +95,7 @@ if (runtimeResult.data.NODE_ENV === "staging" || runtimeResult.data.NODE_ENV ===
 
 const envConfig =
   runtimeResult.data.NODE_ENV === "staging" || runtimeResult.data.NODE_ENV === "production"
-    ? (DeploymentEnvSchema.parse(envToUse) as z.infer<typeof DeploymentEnvSchema>)
+    ? (DeploymentEnvSchema.parse(process.env) as z.infer<typeof DeploymentEnvSchema>)
     : runtimeResult.data;
 
 export default envConfig;

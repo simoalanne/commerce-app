@@ -25,3 +25,5 @@ jobs:
       - run: pnpm check
       - run: pnpm --filter dashboard build
       - run: pnpm test:unit
+      # Starts its own Postgres container through Docker on the runner.
+      - run: pnpm test:integration

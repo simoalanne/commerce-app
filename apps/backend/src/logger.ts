@@ -30,8 +30,7 @@ const logFormat = ({
 
 const createLogger = (logLevel: LogLevel) => {
   const level = logMap[logLevel];
-  // Same detection as config.ts, which forces NODE_ENV "test" under the test runner.
-  const isTestRunner = process.env.NODE_ENV === "test" || Boolean(process.env.VITEST);
+  const isTestRunner = process.env.NODE_ENV === "test";
   const transports: winston.transport[] = [
     new winston.transports.Console({
       format: winston.format.combine(
