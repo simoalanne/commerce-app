@@ -8,8 +8,6 @@ export default defineConfig({
   dbCredentials: {
     url: process.env.DATABASE_URL ?? "postgresql://postgres:postgres@localhost:5432/acme_dev",
   },
-  // pg-boss owns its schema, and PostGIS its own tables in public.
+  // pg-boss owns its schema.
   schemaFilter: ["public"],
-  tablesFilter: ["!spatial_ref_sys"],
-  extensionsFilters: ["postgis"],
 });
