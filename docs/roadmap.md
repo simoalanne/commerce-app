@@ -7,7 +7,7 @@ The project is a general commerce core: catalog, cart, checkout, orders, refunds
 - **Own the contract and the data; depend on libraries, not platforms.** Platforms that own the data model or the API (hosted auth, commerce engines, hosted CMS) get replaced or avoided. In-process libraries are fine.
 - **One vertical slice at a time.** Each change ends with a green `pnpm check`.
 - **No compatibility work.** Nothing is deployed, so schema changes go straight through and there is no data to migrate.
-- **Any business, set up in the dashboard.** The operator provides infrastructure through environment variables; everything about how the business runs is a store setting the merchant edits, without touching code or the deployment. Choices that fit only the original single business (constants, env vars, hard-coded copy) get moved there when found.
+- **Business facts are data.** The operator provides infrastructure through environment variables; facts about the business live as data in one place, so another business can change them without code. Not everything is configurable, and data doesn't imply a dashboard page. Single-business assumptions (constants, env vars, literal types) move to data when found.
 
 ## Decisions
 
@@ -18,7 +18,7 @@ The project is a general commerce core: catalog, cart, checkout, orders, refunds
 
 ## Next
 
-- **Configuration** (`configuration.md`): operator config parsed once in a composition root, dependencies built explicitly and passed to routes, jobs and webhooks, `NODE_ENV` out of app code; merchant settings (store profile, currency, VAT, locales, email sender, order timings, payment providers with encrypted credentials) in the database and the dashboard. Before Better Auth.
+- **Configuration** (`configuration.md`): operator config parsed once in a composition root, dependencies built explicitly and passed to routes, jobs and webhooks, `NODE_ENV` out of app code; business facts (company details, currency, VAT, locales, email sender, order timings, offered payment providers) in a store settings row. Before Better Auth.
 - **Better Auth** (`better-auth.md`): users, sessions and credentials in our database, bearer tokens to the frontends, email OTP verification and reset, Google through ID tokens, admins in the existing `admin_account` table. Guest orders stop being linked to accounts by email.
 - **Guest order access** (`guest-order-access.md`): per-link, hashed, scoped and expiring order access tokens replace the order's `claimToken`, plus "Find my order". Independent of Better Auth.
 

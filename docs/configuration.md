@@ -2,10 +2,10 @@
 
 Status: planned, before Better Auth. See `roadmap.md`. When this ships, this doc is trimmed to describe how configuration works.
 
-The core is meant to run any business, set up by that business in the dashboard without touching code or the deployment. Configuration therefore splits by who owns it:
+Business facts live as data in one place, not in code or the environment, so a different business can change them without touching either. Not everything is meant to be configurable, and a fact being data doesn't mean it needs a dashboard page: that comes when someone needs to change it.
 
 - **Operator** (whoever deploys it): infrastructure. Environment variables, read once at startup.
-- **Merchant** (the business): everything about how the store runs. Store settings in the database, edited in the dashboard.
+- **Store settings**: business facts. A row in the database, filled by the seed, edited in the dashboard only where needed.
 
 ## Why
 
@@ -22,28 +22,21 @@ Parsed once in the composition root (`index.ts`, and each script), which builds 
 
 - Database URL, port, public URLs (API, store, dashboard), trusted proxy hops, log level.
 - Object storage and email transport: infrastructure the operator provides. Local filesystem and console by default; S3-compatible storage and Resend when configured, chosen explicitly rather than by which keys exist.
-- `APP_SECRET`: one root secret, from which purpose-specific keys are derived (order capability signing, credential encryption, later Better Auth). `start` requires it; `dev` sets a local one, so local runs still need no configuration.
+- Payment providers and their credentials.
+- `APP_SECRET`: one root secret, from which purpose-specific keys are derived (order capability signing, later Better Auth). `start` requires it; `dev` sets a local one, so local runs still need no configuration.
 - Operational switches, such as serving the API docs, are explicit settings.
 
 `NODE_ENV` and `DeploymentEnvSchema` leave app code: strictness comes from what is chosen (choosing Resend requires its key), not from a mode name.
 
-## Merchant settings
+## Store settings
 
-A store settings table, read through one helper, edited on a dashboard settings page through `dashboardTxRoute`, so changes land in the admin action log.
+A store settings row, read through one helper. Where the dashboard edits a field, it goes through `dashboardTxRoute`, so changes land in the admin action log.
 
-- Store profile and company details (invoices already snapshot them per order).
+- Company details (invoices already snapshot them per order).
 - Currency, VAT rate and locales.
-- Email sender name, address and reply-to; notification toggles (new order notification).
+- Email sender name, address and reply-to; the new order notification toggle.
 - Order timings: pending order expiry, review invitation delay.
-- Payment providers: per provider its credentials and whether checkout offers it. Checkout offers the configured and enabled ones.
-- Test payments (today's dev provider): a provider the merchant enables, off by default; the seed enables it locally.
-
-### Credentials
-
-- Encrypted at rest with a key derived from `APP_SECRET` (AES-GCM).
-- Write-only in the API: the dashboard sees "configured", never the value.
-- Redacted from the admin action log, which otherwise stores request bodies.
-- Payment providers are built from settings when used, not at startup, so webhooks and callbacks read the current credentials.
+- Which configured payment providers checkout offers. The providers and their credentials stay operator configuration; the dev provider becomes a test payments provider, which the seed enables locally.
 
 ## Handlers, jobs and tests
 
@@ -53,11 +46,11 @@ A store settings table, read through one helper, edited on a dashboard settings 
 ## Slices
 
 1. Composition root: operator config parsed once, dependencies built explicitly, contexts for jobs and webhooks, `NODE_ENV` out of app code, tests independent of the environment.
-2. Store settings: table, helper, dashboard page; company details, sender identity, notifications, order timings, currency, VAT and locales move there.
-3. Payment providers as merchant settings: encrypted credentials, enable toggles, test payments, webhooks reading settings, log redaction.
+2. Store settings: the row and its helper; the facts above move there. Dashboard editing per field when needed.
 
 ## Open
 
+- Payment credentials as store data (encrypted, write-only, redacted from the admin log), if merchants should connect providers themselves.
 - Email transport: operator infrastructure (as above) or a merchant integration with its own credentials.
 - Currency and VAT: one store currency and one VAT rate now; multi-currency and per-product tax rules are later commerce extensions.
 - The `"Unknown Farm"` vendor fallback in the order view is a leftover of the original business.
