@@ -8,7 +8,13 @@ import { formatMoney } from "@/lib/money.ts";
 import type { ProductSummary } from "@/lib/store-api.ts";
 
 /** One product in a list. Used by the store's pages and the assistant. */
-export function ProductCard({ product }: { product: ProductSummary }) {
+export function ProductCard({
+  product,
+  onNavigate,
+}: {
+  product: ProductSummary;
+  onNavigate?: () => void;
+}) {
   const t = useTranslations("product");
   const { currency } = useSettings();
 
@@ -42,6 +48,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
           <Link
             to="/products/$slug"
             params={{ slug: product.slug }}
+            onClick={onNavigate}
             className="rounded-xl outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
           >
             {product.name}

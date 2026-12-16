@@ -36,6 +36,9 @@ const baseRoute = route
     }),
   );
 
+/** Routes beside the store and the admin, such as the assistant. Set `access`. */
+export const apiRoute = baseRoute.prefix("/api");
+
 const storePrefix = "/api/store";
 
 // The handler runs in one transaction: context.db is the transaction, and

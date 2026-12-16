@@ -5,6 +5,7 @@ import { defineRelations } from "drizzle-orm";
 import {
   adminAccountTable,
   adminActionLogTable,
+  assistantUsageTable,
   categoryTable,
   contactSubmissionTable,
   customerAccountTable,
@@ -42,6 +43,7 @@ const tables = {
   account: userCredentialTable,
   verification: verificationTable,
   storeSettings: storeSettingsTable,
+  assistantUsage: assistantUsageTable,
   contactSubmission: contactSubmissionTable,
   customerAccount: customerAccountTable,
   customerFavoriteProduct: customerFavoriteProductTable,

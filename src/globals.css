@@ -141,6 +141,15 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Tighter text for chat replies; see typeset.css. */
+@layer components {
+  .typeset-chat {
+    --typeset-flow: 0.75em;
+    --typeset-leading: 1.6;
+    --typeset-size: 0.875rem;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

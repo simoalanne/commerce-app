@@ -76,13 +76,16 @@ const consume = async (policy: RateLimitPolicy, key: string) => {
 // public routes. Generic per-IP flood protection belongs at the edge (CDN,
 // load balancer), which sees the real client IP and covers every instance;
 // these in-memory buckets are per process.
+/** Counts one request of the current visitor. For requests that are not API routes. */
+export const consumeVisitorLimit = (policy: RateLimitPolicy) =>
+  consume(policy, ipKeyGenerator(requestContext.getStore()?.clientAddress ?? "unknown"));
+
 /** Limits routes that declare `meta.rateLimit`, per visitor address. */
 export const rateLimit = interceptor(async ({ route, next }) => {
   const policy = route?.meta?.rateLimit;
   if (!policy) return next();
 
-  const key = ipKeyGenerator(requestContext.getStore()?.clientAddress ?? "unknown");
-  const headers = await consume(policy, key);
+  const headers = await consumeVisitorLimit(policy);
 
   const response = await next();
   // The response's headers may be immutable.

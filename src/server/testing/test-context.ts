@@ -22,6 +22,7 @@ export const createTestContext = (overrides: Partial<AppContext> = {}): AppConte
   storage: unstubbed("storage"),
   search: unstubbed("search"),
   jobQueue: unstubbed("jobQueue"),
+  assistantModel: null,
   ...overrides,
 });
 

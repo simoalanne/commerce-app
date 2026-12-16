@@ -25,6 +25,8 @@ export default defineConfig({
           globalSetup: ["./src/server/testing/global-setup.ts"],
           // Starting the container and pushing the schema.
           hookTimeout: 120_000,
+          // They share the database, and one test replaces everything in it.
+          fileParallelism: false,
         },
       },
     ],

@@ -37,6 +37,15 @@ const EnvSchema = z.object({
   STRIPE_SECRET_KEY: z.string().optional(),
   STRIPE_WEBHOOK_SECRET: z.string().optional(),
 
+  /** The shopping assistant, with any OpenAI-compatible model API. */
+  ASSISTANT_ENABLED: z.stringbool().default(false),
+  AI_BASE_URL: z.url().optional(),
+  AI_MODEL: z.string().optional(),
+  /** Not needed by a model running locally. */
+  AI_API_KEY: z.string().optional(),
+  /** Input and output tokens of all visitors together. At the limit it pauses until next month. */
+  ASSISTANT_MONTHLY_TOKENS: z.coerce.number<number>().int().min(0).default(2_000_000),
+
   EMAIL_PROVIDER: z.enum(["console", "resend"]).default("console"),
   RESEND_API_KEY: z.string().optional(),
   RESEND_FROM_EMAIL: z.email().optional(),
@@ -68,6 +77,9 @@ const findProblems = (env: Env, input: EnvInput) => {
       : []),
     ...(env.PAYMENT_PROVIDERS.includes("STRIPE")
       ? requires(["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"], "for the STRIPE payment provider")
+      : []),
+    ...(env.ASSISTANT_ENABLED
+      ? requires(["AI_BASE_URL", "AI_MODEL"], "with ASSISTANT_ENABLED=true")
       : []),
     ...(env.EMAIL_PROVIDER === "resend"
       ? requires(["RESEND_API_KEY", "RESEND_FROM_EMAIL"], "with EMAIL_PROVIDER=resend")

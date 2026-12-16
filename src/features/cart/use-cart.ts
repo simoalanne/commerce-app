@@ -19,7 +19,7 @@ const EMPTY: Cart = {};
 const listeners = new Set<() => void>();
 let lastRead: { raw: string | undefined; cart: Cart } = { raw: undefined, cart: EMPTY };
 
-export const readCart = (): Cart => {
+const readCart = (): Cart => {
   const raw = document.cookie
     .split("; ")
     .find((part) => part.startsWith(`${COOKIE_NAME}=`))

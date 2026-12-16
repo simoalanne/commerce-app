@@ -3,6 +3,7 @@ import { IntlProvider } from "use-intl";
 
 import { StoreFooter } from "@/components/store-footer.tsx";
 import { StoreHeader } from "@/components/store-header.tsx";
+import { AssistantButton } from "@/features/assistant/ui/assistant-button.tsx";
 import { CartSheetProvider } from "@/features/cart/cart-sheet.tsx";
 import { locale, messages } from "@/lib/i18n.ts";
 
@@ -19,6 +20,7 @@ function StoreLayout() {
           </main>
           <StoreFooter />
         </div>
+        <AssistantButton />
       </CartSheetProvider>
     </IntlProvider>
   );

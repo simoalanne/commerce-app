@@ -261,6 +261,13 @@ export const adminAccountTable = snakeCase.table("admin_account", {
     .references(() => userTable.id, { onDelete: "cascade" }),
 });
 
+/** Tokens the shopping assistant has used, one row per calendar month. */
+export const assistantUsageTable = snakeCase.table("assistant_usage", {
+  // Such as "2026-12".
+  month: text().primaryKey(),
+  tokens: integer().notNull().default(0),
+});
+
 export const promotionCodeTable = snakeCase.table(
   "promotion_code",
   {

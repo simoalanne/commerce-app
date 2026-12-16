@@ -7,7 +7,7 @@ export const settingsRoutes = {
   get: storeRoute
     .get("/settings")
     .meta({ access: "PUBLIC" })
-    .handler(async ({ context: { db, env } }) => {
+    .handler(async ({ context: { db, env, assistantModel } }) => {
       const settings = await getSettings(db);
 
       return {
@@ -25,6 +25,7 @@ export const settingsRoutes = {
         pendingOrderExpiryMinutes: settings.pendingOrderExpiryMinutes,
         publicUrl: env.PUBLIC_URL,
         demoMode: env.DEMO_MODE,
+        assistantEnabled: assistantModel !== null,
       };
     }),
 };

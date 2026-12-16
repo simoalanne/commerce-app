@@ -1,5 +1,6 @@
 import { PostgresSearchProvider } from "@/features/catalog/search.ts";
 
+import { createAssistantModel } from "./assistant-model.ts";
 import { createAuth } from "./auth.ts";
 import type { AppDeps } from "./context.ts";
 import { createDb } from "./db/client.ts";
@@ -30,6 +31,7 @@ export const createDeps = (env: Env) => {
     email: createEmailSender(env),
     payments: createPaymentProviders(env),
     jobQueue: createJobQueue(env.DATABASE_URL),
+    assistantModel: createAssistantModel(env),
     auth: {
       getUserId: async (headers) => (await betterAuth.api.getSession({ headers }))?.user.id ?? null,
     },

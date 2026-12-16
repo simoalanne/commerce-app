@@ -53,7 +53,8 @@ const single = <T>(rows: T[]): T => {
   return row;
 };
 
-const clear = async (tx: Db) => {
+/** Deletes everything the seed creates, and what visitors added to it. */
+export const clearStore = async (tx: Db) => {
   // Order numbers are never reused: a job or cookie of an old order must not
   // act on a new one.
   await tx.execute(
@@ -314,7 +315,7 @@ export const seedDemo = async ({
 
   // One transaction: visitors see either the old data or the new.
   const catalog = await db.transaction(async (tx) => {
-    await clear(tx);
+    await clearStore(tx);
     const inserted = await insertCatalog(tx, createImage);
     await insertOrderHistory(tx, inserted);
     await insertContent(tx, inserted);

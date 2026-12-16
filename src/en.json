@@ -185,5 +185,43 @@
   },
   "legalDocument": {
     "lastUpdated": "Last updated {date}"
+  },
+  "assistant": {
+    "open": "Ask the assistant",
+    "title": "Shopping assistant",
+    "description": "Finds products and puts them in your cart. It can make mistakes.",
+    "emptyTitle": "What are you looking for?",
+    "emptyDescription": "Ask about products, or start with one of these.",
+    "suggestions": {
+      "gift": "A gift for under €20",
+      "breakfast": "Something for breakfast",
+      "coffee": "Add the best rated coffee to my cart"
+    },
+    "inputLabel": "Message to the assistant",
+    "inputPlaceholder": "Ask about products",
+    "send": "Send",
+    "stop": "Stop",
+    "restart": "New conversation",
+    "latest": "Go to the latest message",
+    "thinking": "Thinking",
+    "tools": {
+      "searching": "Searching products",
+      "searched": "Searched for “{query}”",
+      "browsed": "Browsed products",
+      "reading": "Reading about a product",
+      "read": "Read about {name}",
+      "categories": "Looked at the categories",
+      "adding": "Adding to the cart",
+      "added": "Added {name} to the cart",
+      "notAdded": "{name} could not be added",
+      "failed": "This did not work"
+    },
+    "errors": {
+      "rateLimit": "That was a bit too fast. Wait a moment and try again.",
+      "usageLimit": "The assistant has reached this month's limit. The store works as usual without it.",
+      "tooLong": "This conversation is too long. Start a new one.",
+      "unexpected": "The assistant could not answer."
+    },
+    "retry": "Try again"
   }
 }

@@ -6,6 +6,7 @@ import { serveRobots, serveSitemap } from "@/features/catalog/sitemap.ts";
 import { api } from "@/server/api.ts";
 import { reportError } from "@/server/interceptors.ts";
 import { logger } from "@/server/logger.ts";
+import { handleMcpRequest } from "@/server/mcp.ts";
 import { handlePaymentRequest } from "@/server/payments/payment-requests.ts";
 import { requestContext, resolveClientAddress } from "@/server/request-context.ts";
 import { runtime } from "@/server/runtime.ts";
@@ -26,6 +27,7 @@ const dispatch = async (
   if (pathname.startsWith(filesystemStoragePathPrefix) && deps.storage.handleRequest) {
     return deps.storage.handleRequest(request);
   }
+  if (pathname === "/mcp") return handleMcpRequest(request, deps);
   if (pathname === "/sitemap.xml") return serveSitemap(deps);
   if (pathname === "/robots.txt") return serveRobots(deps);
   return handler.fetch(request, options);

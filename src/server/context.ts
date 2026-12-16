@@ -1,3 +1,5 @@
+import type { LanguageModel } from "ai";
+
 import type { SearchProvider } from "@/features/catalog/search.types.ts";
 import type { ObjectStorage } from "@/server/storage/storage.ts";
 
@@ -21,6 +23,8 @@ export type AppDeps = {
   storage: ObjectStorage;
   search: SearchProvider;
   jobQueue: JobQueue;
+  /** Null when the assistant is switched off. */
+  assistantModel: LanguageModel | null;
 };
 
 /** The initial context of every route. */
