@@ -12,6 +12,7 @@
     "src/components/shadcn/**",
     "src/hooks/use-mobile.ts",
     "src/lib/utils.ts",
+    "src/typeset.css",
     "src/routeTree.gen.ts",
     "skills-lock.json"
   ]

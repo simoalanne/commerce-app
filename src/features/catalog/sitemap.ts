@@ -33,3 +33,15 @@ export const serveSitemap = async ({ db, env }: Pick<AppDeps, "db" | "env">) => 
     { headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } },
   );
 };
+
+/** Keeps search engines out of pages that are personal or not content. */
+export const serveRobots = ({ env }: Pick<AppDeps, "env">) =>
+  new Response(
+    [
+      "User-agent: *",
+      ...["/admin", "/api/", "/checkout", "/orders/"].map((path) => `Disallow: ${path}`),
+      `Sitemap: ${new URL("/sitemap.xml", env.PUBLIC_URL)}`,
+      "",
+    ].join("\n"),
+    { headers: { "content-type": "text/plain" } },
+  );

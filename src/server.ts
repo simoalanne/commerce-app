@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 
-import { serveSitemap } from "@/features/catalog/sitemap.ts";
+import { serveRobots, serveSitemap } from "@/features/catalog/sitemap.ts";
 import { api } from "@/server/api.ts";
 import { reportError } from "@/server/interceptors.ts";
 import { logger } from "@/server/logger.ts";
@@ -27,6 +27,7 @@ const dispatch = async (
     return deps.storage.handleRequest(request);
   }
   if (pathname === "/sitemap.xml") return serveSitemap(deps);
+  if (pathname === "/robots.txt") return serveRobots(deps);
   return handler.fetch(request, options);
 };
 
