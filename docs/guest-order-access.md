@@ -1,6 +1,6 @@
 # Guest Order Access
 
-Status: planned, on the Later list in `spec.md`. Adds emailed order links to the order cookie set at checkout.
+Status: the cookie is built (`src/features/orders/order-access.ts`). The emailed links below are planned, see [later.md](later.md).
 
 Checkout sets a signed, httpOnly cookie that lets the buyer's browser read that order. An emailed link gives the same access on another device or after the cookie is gone.
 

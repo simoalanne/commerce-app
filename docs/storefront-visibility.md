@@ -4,15 +4,15 @@ This document explains how customer-facing visibility is intended to work for st
 
 The main idea is simple:
 
-Dashboard users should be able to decide whether an entity is visible on the customer storefront, and customer APIs should consistently hide inactive storefront data.
+Admins should be able to decide whether an entity is visible on the store, and store routes should consistently hide inactive storefront data.
 
 ## Data Model
 
 Storefront-visible entities use:
 
 ```ts
-storefront_visibility: storefrontVisibilityEnum().notNull().default("ACTIVE"),
-is_featured: boolean().notNull().default(false),
+storefrontVisibility: storefrontVisibilityEnum().notNull().default("ACTIVE"),
+isFeatured: boolean().notNull().default(false),
 ```
 
 `StorefrontVisibility` has two values:
@@ -31,9 +31,9 @@ The storefront visibility model currently applies to:
 - `Product`
 - `Vendor`
 
-## Customer API Rules
+## Store Route Rules
 
-Customer APIs should only return active storefront data.
+Store routes should only return active storefront data.
 
 The effective rules are:
 
@@ -65,13 +65,13 @@ So the search rules are:
 - Product inactive: invalidate affected product search documents.
 - Vendor inactive: invalidate affected vendor product search documents.
 
-## Dashboard
+## Admin
 
-Dashboard forms should expose storefront visibility and featured state together for supported entities.
+Admin forms should expose storefront visibility and featured state together for supported entities.
 
 The fields are conceptually shared:
 
 - storefront visibility decides customer visibility
 - featured decides display priority or highlighting
 
-Dashboard API responses should include both values so forms and tables can show the current storefront state consistently.
+Admin API responses should include both values so forms and tables can show the current storefront state consistently.

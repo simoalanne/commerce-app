@@ -19,4 +19,11 @@ jobs:
       # Formatting, lint, types, unused code and tests. The integration tests
       # start their own Postgres through Docker on the runner.
       - run: bun check
-      - run: bun run build
+      # Builds the store, buys something in a browser and refunds it.
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results

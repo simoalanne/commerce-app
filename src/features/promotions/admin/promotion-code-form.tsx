@@ -210,7 +210,7 @@ export function PromotionCodeForm({
 
         {promotionCode ? (
           <FormSection title="Usage" description="Read-only information about the code's history.">
-            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
               <dt className="text-muted-foreground">Times used</dt>
               <dd className="font-medium">{promotionCode.timesUsed}</dd>
               <dt className="text-muted-foreground">Created</dt>

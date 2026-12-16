@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document explains the current checkout/payment tradeoffs in the online store, why they exist, when they may become problematic, and what the likely evolution paths are.
+This document explains the current checkout/payment tradeoffs in the store, why they exist, when they may become problematic, and what the likely evolution paths are.
 
 This is not a perfect-architecture document. It is a record of the current practical choice and its known risks.
 
@@ -14,9 +14,24 @@ Today the checkout flow is optimized for implementation simplicity and reasonabl
 - reserve stock when payment starts
 - mark the order as paid when payment is confirmed
 - expire abandoned pending orders after a timeout with the persisted `expirePendingOrder` job
-- reconcile rare late-paid cases from `EXPIRED` back to `PAID` by committing as much stock as possible and recording any item-level `uncommitted_quantity` shortfall
+- reconcile rare late-paid cases from `EXPIRED` back to `PAID` by committing as much stock as possible and recording any item-level `uncommittedQuantity` shortfall
 
 This model is stricter than a pure "commit only on paid" flow because it tries to protect limited stock before payment finishes to avoid overselling but it is not as complex as a full checkout-session architecture with strong backend state and retry rules.
+
+## How Payment Events Are Settled
+
+Every event, from a provider's callback, the customer's return or the test payment page, goes through `reconcilePayment` in `src/features/checkout/payment-reconciliation.ts`. The caller verifies the signature first. The function locks the order row, so events can arrive repeatedly, concurrently and in any order:
+
+| Event    | Order was                                      | Result                                                           |
+| -------- | ---------------------------------------------- | ---------------------------------------------------------------- |
+| Paid     | Pending                                        | Paid, reserved stock committed                                   |
+| Paid     | Expired                                        | Paid, stock committed as far as it lasts, the shortfall recorded |
+| Paid     | Anything later                                 | Ignored                                                          |
+| Canceled | Pending                                        | Expired, reserved stock released                                 |
+| Canceled | Anything later                                 | Ignored                                                          |
+| Any      | Unknown, or its payment ID or provider differs | Rejected and logged, nothing changes                             |
+
+Emails, shipping and webhooks are jobs written in the same transaction, so they happen once per paid order.
 
 ## What feels awkward about this model?
 

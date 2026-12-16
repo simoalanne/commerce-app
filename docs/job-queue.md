@@ -6,9 +6,9 @@ Background work that must not be lost (order expiry, emails, webhook deliveries,
 
 The parts:
 
-- `jobDefinitions.ts`: one entry per job type, with a Zod schema for the payload and the handler. A pg-boss queue is created for each type.
-- `queue.ts`: the `JobQueue` the app uses (`enqueue`, `start`, `work`, `stop`), built on one `PgBoss` instance.
-- `handlers/`: the handlers.
+- `src/server/jobs/payloads.ts`: one entry per job type, with a Zod schema for the payload. A pg-boss queue is created for each type.
+- `src/server/jobs/handlers.ts`: the handler of each type. The handlers live with their features, in `*.job.ts`.
+- `src/server/jobs/queue.ts`: the `JobQueue` the app uses (`enqueue`, `start`, `work`, `schedule`, `stop`), built on one `PgBoss` instance.
 
 ## Transactional Enqueue
 
@@ -29,7 +29,7 @@ Per-job settings are pg-boss's send options, passed as `options`: `{ startAfter:
 
 ## Running Jobs
 
-The server entry calls `jobQueue.start()` before serving requests, since enqueueing looks queues up through pg-boss, then `jobQueue.work({ jobQueue })` to run the handlers in the same process. pg-boss claims jobs with `SELECT ... FOR UPDATE SKIP LOCKED`, so several app instances can run workers against the same database without running a job twice.
+`src/server/runtime.ts` calls `jobQueue.start()` before requests are served, since enqueueing looks queues up through pg-boss, then `jobQueue.work(handlers, deps)` to run the handlers in the same process. In demo mode it also schedules `resetDemo`. pg-boss claims jobs with `SELECT ... FOR UPDATE SKIP LOCKED`, so several app instances can run workers against the same database without running a job twice.
 
 Each worker validates the payload with the job's schema, runs the handler, and logs a failure before rethrowing it to pg-boss.
 

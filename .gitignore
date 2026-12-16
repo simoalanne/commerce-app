@@ -186,9 +186,7 @@ vite.config.ts.timestamp-*
 
 # local env files
 .env*.local
-apps/backend/scripts/seeding/seedOverrides.local.json
 
-# project uses pnpm so package-lock.json should not exist
 package-lock.json
 
 # JetBrains IDEs

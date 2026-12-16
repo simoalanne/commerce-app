@@ -90,7 +90,7 @@ export const tagsRoutes = {
     .error(EntityInUse)
     .handler(async ({ params, context }) => {
       // Tags are a shared library: deleting one removes it from every product
-      // that uses it (the dashboard confirms first). Unlink before deleting so
+      // that uses it (the admin page confirms first). Unlink before deleting so
       // the ProductTag restrict constraint is satisfied.
       await context.db.delete(productTagTable).where(eq(productTagTable.tagId, params.id));
       const deleted = (
