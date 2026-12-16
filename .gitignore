@@ -196,3 +196,5 @@ package-lock.json
 
 # Unlighthouse cache
 .unlighthouse
+
+.playwright-mcp/

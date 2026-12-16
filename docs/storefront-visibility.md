@@ -1,7 +1,5 @@
 # Storefront Visibility
 
-Last updated: 2026-11-22
-
 This document explains how customer-facing visibility is intended to work for storefront entities.
 
 The main idea is simple:

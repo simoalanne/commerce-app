@@ -1,7 +1,5 @@
 # Checkout Payment Tradeoffs
 
-Last updated: 2026-07-29
-
 ## Purpose
 
 This document explains the current checkout/payment tradeoffs in the online store, why they exist, when they may become problematic, and what the likely evolution paths are.
@@ -22,7 +20,7 @@ This model is stricter than a pure "commit only on paid" flow because it tries t
 
 ## What feels awkward about this model?
 
-The system supports multiple payment providers with materially different payment lifecycles. Paytrail is the active online-store payment path right now; Stripe exists in the codebase but is not currently the main storefront payment flow.
+Payment providers have materially different payment lifecycles. The store uses Paytrail. Stripe's provider code exists but is not connected to the store.
 
 - Stripe exposes a stronger payment object lifecycle
 - Stripe payments can be canceled explicitly by backend logic
