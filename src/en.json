@@ -143,7 +143,7 @@
     "paytrailDescription": "You continue to Paytrail to pay.",
     "paytrailDemoDescription": "You continue to Paytrail's test service. Choose any bank; no money moves.",
     "test": "Test payment page",
-    "testDescription": "Stands in for a payment provider, and can also report a payment twice or too late.",
+    "testDescription": "Pay without real money.",
     "summary": "Order summary",
     "quantity": "Qty {quantity}",
     "subtotal": "Subtotal",
