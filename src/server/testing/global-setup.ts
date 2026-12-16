@@ -19,7 +19,7 @@ export const setup = async (project: TestProject) => {
   container = await new PostgreSqlContainer("postgres:18-alpine").start();
   const databaseUrl = container.getConnectionUri();
 
-  await pushSchema(databaseUrl);
+  await pushSchema(databaseUrl, { force: true });
   const jobQueue = createJobQueue(databaseUrl);
   await jobQueue.start();
   await jobQueue.stop();

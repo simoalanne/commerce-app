@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { LegalDocumentsPage } from "@/features/legal-documents/admin/legal-documents-page.tsx";
+
 export const Route = createFileRoute("/admin/_app/legal-documents")({
-  component: () => <p className="px-6">TODO: port</p>,
+  component: LegalDocumentsPage,
 });

@@ -6,7 +6,6 @@
     "functions": ["cn", "cva"]
   },
   "ignorePatterns": [
-    "apps/**",
     "dist/**",
     ".claude/**",
     "src/components/shadcn/**",

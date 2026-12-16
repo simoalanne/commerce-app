@@ -14,7 +14,7 @@ if (env.NODE_ENV === "production") {
 
 const admin = { email: "admin@example.com", password: "admin-password", name: "Demo Admin" };
 
-await pushSchema(env.DATABASE_URL);
+await pushSchema(env.DATABASE_URL, { force: true });
 await withDeps(async (deps, auth) => {
   await getSettings(deps.db);
   await seedDemo(deps);

@@ -9,10 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as StoreRouteImport } from './routes/_store'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as StoreIndexRouteImport } from './routes/_store/index'
+import { Route as StoreCheckoutRouteImport } from './routes/_store/checkout'
 import { Route as AdminAppRouteImport } from './routes/admin/_app'
 import { Route as AdminSignInRouteImport } from './routes/admin/sign-in'
+import { Route as StoreLegalSlugRouteImport } from './routes/_store/legal.$slug'
+import { Route as StoreOrdersOrderIdRouteImport } from './routes/_store/orders.$orderId'
+import { Route as StoreProductsIndexRouteImport } from './routes/_store/products.index'
+import { Route as StoreProductsSlugRouteImport } from './routes/_store/products.$slug'
 import { Route as AdminAppIndexRouteImport } from './routes/admin/_app/index'
 import { Route as AdminAppActionLogRouteImport } from './routes/admin/_app/action-log'
 import { Route as AdminAppAdminsRouteImport } from './routes/admin/_app/admins'
@@ -29,15 +35,24 @@ import { Route as AdminAppCustomersIndexRouteImport } from './routes/admin/_app/
 import { Route as AdminAppCustomersContactSubmissionsRouteImport } from './routes/admin/_app/customers.contact-submissions'
 import { Route as AdminAppCustomersReviewsRouteImport } from './routes/admin/_app/customers.reviews'
 
+const StoreRoute = StoreRouteImport.update({
+  id: '/_store',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminRouteRoute = AdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StoreIndexRoute = StoreIndexRouteImport.update({
-  id: '/_store/',
+  id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => StoreRoute,
+} as any)
+const StoreCheckoutRoute = StoreCheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => StoreRoute,
 } as any)
 const AdminAppRoute = AdminAppRouteImport.update({
   id: '/_app',
@@ -47,6 +62,26 @@ const AdminSignInRoute = AdminSignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
   getParentRoute: () => AdminRouteRoute,
+} as any)
+const StoreLegalSlugRoute = StoreLegalSlugRouteImport.update({
+  id: '/legal/$slug',
+  path: '/legal/$slug',
+  getParentRoute: () => StoreRoute,
+} as any)
+const StoreOrdersOrderIdRoute = StoreOrdersOrderIdRouteImport.update({
+  id: '/orders/$orderId',
+  path: '/orders/$orderId',
+  getParentRoute: () => StoreRoute,
+} as any)
+const StoreProductsIndexRoute = StoreProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => StoreRoute,
+} as any)
+const StoreProductsSlugRoute = StoreProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => StoreRoute,
 } as any)
 const AdminAppIndexRoute = AdminAppIndexRouteImport.update({
   id: '/',
@@ -128,8 +163,12 @@ const AdminAppCustomersReviewsRoute =
 
 export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteRouteWithChildren
-  '/admin/sign-in': typeof AdminSignInRoute
   '/': typeof StoreIndexRoute
+  '/checkout': typeof StoreCheckoutRoute
+  '/admin/sign-in': typeof AdminSignInRoute
+  '/legal/$slug': typeof StoreLegalSlugRoute
+  '/orders/$orderId': typeof StoreOrdersOrderIdRoute
+  '/products/$slug': typeof StoreProductsSlugRoute
   '/admin/action-log': typeof AdminAppActionLogRoute
   '/admin/admins': typeof AdminAppAdminsRoute
   '/admin/categories': typeof AdminAppCategoriesRoute
@@ -141,6 +180,7 @@ export interface FileRoutesByFullPath {
   '/admin/settings': typeof AdminAppSettingsRoute
   '/admin/vendors': typeof AdminAppVendorsRoute
   '/admin/webhooks': typeof AdminAppWebhooksRoute
+  '/products/': typeof StoreProductsIndexRoute
   '/admin/': typeof AdminAppIndexRoute
   '/admin/customers/contact-submissions': typeof AdminAppCustomersContactSubmissionsRoute
   '/admin/customers/reviews': typeof AdminAppCustomersReviewsRoute
@@ -148,8 +188,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/admin': typeof AdminAppIndexRoute
+  '/checkout': typeof StoreCheckoutRoute
   '/admin/sign-in': typeof AdminSignInRoute
   '/': typeof StoreIndexRoute
+  '/legal/$slug': typeof StoreLegalSlugRoute
+  '/orders/$orderId': typeof StoreOrdersOrderIdRoute
+  '/products/$slug': typeof StoreProductsSlugRoute
   '/admin/action-log': typeof AdminAppActionLogRoute
   '/admin/admins': typeof AdminAppAdminsRoute
   '/admin/categories': typeof AdminAppCategoriesRoute
@@ -161,6 +205,7 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AdminAppSettingsRoute
   '/admin/vendors': typeof AdminAppVendorsRoute
   '/admin/webhooks': typeof AdminAppWebhooksRoute
+  '/products': typeof StoreProductsIndexRoute
   '/admin/customers/contact-submissions': typeof AdminAppCustomersContactSubmissionsRoute
   '/admin/customers/reviews': typeof AdminAppCustomersReviewsRoute
   '/admin/customers': typeof AdminAppCustomersIndexRoute
@@ -168,9 +213,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/admin': typeof AdminRouteRouteWithChildren
+  '/_store': typeof StoreRouteWithChildren
+  '/_store/checkout': typeof StoreCheckoutRoute
   '/admin/_app': typeof AdminAppRouteWithChildren
   '/admin/sign-in': typeof AdminSignInRoute
   '/_store/': typeof StoreIndexRoute
+  '/_store/legal/$slug': typeof StoreLegalSlugRoute
+  '/_store/orders/$orderId': typeof StoreOrdersOrderIdRoute
+  '/_store/products/$slug': typeof StoreProductsSlugRoute
   '/admin/_app/action-log': typeof AdminAppActionLogRoute
   '/admin/_app/admins': typeof AdminAppAdminsRoute
   '/admin/_app/categories': typeof AdminAppCategoriesRoute
@@ -182,6 +232,7 @@ export interface FileRoutesById {
   '/admin/_app/settings': typeof AdminAppSettingsRoute
   '/admin/_app/vendors': typeof AdminAppVendorsRoute
   '/admin/_app/webhooks': typeof AdminAppWebhooksRoute
+  '/_store/products/': typeof StoreProductsIndexRoute
   '/admin/_app/': typeof AdminAppIndexRoute
   '/admin/_app/customers/contact-submissions': typeof AdminAppCustomersContactSubmissionsRoute
   '/admin/_app/customers/reviews': typeof AdminAppCustomersReviewsRoute
@@ -191,8 +242,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/admin'
-    | '/admin/sign-in'
     | '/'
+    | '/checkout'
+    | '/admin/sign-in'
+    | '/legal/$slug'
+    | '/orders/$orderId'
+    | '/products/$slug'
     | '/admin/action-log'
     | '/admin/admins'
     | '/admin/categories'
@@ -204,6 +259,7 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/vendors'
     | '/admin/webhooks'
+    | '/products/'
     | '/admin/'
     | '/admin/customers/contact-submissions'
     | '/admin/customers/reviews'
@@ -211,8 +267,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/admin'
+    | '/checkout'
     | '/admin/sign-in'
     | '/'
+    | '/legal/$slug'
+    | '/orders/$orderId'
+    | '/products/$slug'
     | '/admin/action-log'
     | '/admin/admins'
     | '/admin/categories'
@@ -224,15 +284,21 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/vendors'
     | '/admin/webhooks'
+    | '/products'
     | '/admin/customers/contact-submissions'
     | '/admin/customers/reviews'
     | '/admin/customers'
   id:
     | '__root__'
     | '/admin'
+    | '/_store'
+    | '/_store/checkout'
     | '/admin/_app'
     | '/admin/sign-in'
     | '/_store/'
+    | '/_store/legal/$slug'
+    | '/_store/orders/$orderId'
+    | '/_store/products/$slug'
     | '/admin/_app/action-log'
     | '/admin/_app/admins'
     | '/admin/_app/categories'
@@ -244,6 +310,7 @@ export interface FileRouteTypes {
     | '/admin/_app/settings'
     | '/admin/_app/vendors'
     | '/admin/_app/webhooks'
+    | '/_store/products/'
     | '/admin/_app/'
     | '/admin/_app/customers/contact-submissions'
     | '/admin/_app/customers/reviews'
@@ -252,11 +319,18 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   AdminRouteRoute: typeof AdminRouteRouteWithChildren
-  StoreIndexRoute: typeof StoreIndexRoute
+  StoreRoute: typeof StoreRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_store': {
+      id: '/_store'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof StoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin': {
       id: '/admin'
       path: '/admin'
@@ -269,7 +343,14 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof StoreIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof StoreRoute
+    }
+    '/_store/checkout': {
+      id: '/_store/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof StoreCheckoutRouteImport
+      parentRoute: typeof StoreRoute
     }
     '/admin/_app': {
       id: '/admin/_app'
@@ -284,6 +365,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/sign-in'
       preLoaderRoute: typeof AdminSignInRouteImport
       parentRoute: typeof AdminRouteRoute
+    }
+    '/_store/legal/$slug': {
+      id: '/_store/legal/$slug'
+      path: '/legal/$slug'
+      fullPath: '/legal/$slug'
+      preLoaderRoute: typeof StoreLegalSlugRouteImport
+      parentRoute: typeof StoreRoute
+    }
+    '/_store/orders/$orderId': {
+      id: '/_store/orders/$orderId'
+      path: '/orders/$orderId'
+      fullPath: '/orders/$orderId'
+      preLoaderRoute: typeof StoreOrdersOrderIdRouteImport
+      parentRoute: typeof StoreRoute
+    }
+    '/_store/products/': {
+      id: '/_store/products/'
+      path: '/products'
+      fullPath: '/products/'
+      preLoaderRoute: typeof StoreProductsIndexRouteImport
+      parentRoute: typeof StoreRoute
+    }
+    '/_store/products/$slug': {
+      id: '/_store/products/$slug'
+      path: '/products/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof StoreProductsSlugRouteImport
+      parentRoute: typeof StoreRoute
     }
     '/admin/_app/': {
       id: '/admin/_app/'
@@ -448,9 +557,29 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
   AdminRouteRouteChildren,
 )
 
+interface StoreRouteChildren {
+  StoreCheckoutRoute: typeof StoreCheckoutRoute
+  StoreIndexRoute: typeof StoreIndexRoute
+  StoreLegalSlugRoute: typeof StoreLegalSlugRoute
+  StoreOrdersOrderIdRoute: typeof StoreOrdersOrderIdRoute
+  StoreProductsSlugRoute: typeof StoreProductsSlugRoute
+  StoreProductsIndexRoute: typeof StoreProductsIndexRoute
+}
+
+const StoreRouteChildren: StoreRouteChildren = {
+  StoreCheckoutRoute: StoreCheckoutRoute,
+  StoreIndexRoute: StoreIndexRoute,
+  StoreLegalSlugRoute: StoreLegalSlugRoute,
+  StoreOrdersOrderIdRoute: StoreOrdersOrderIdRoute,
+  StoreProductsSlugRoute: StoreProductsSlugRoute,
+  StoreProductsIndexRoute: StoreProductsIndexRoute,
+}
+
+const StoreRouteWithChildren = StoreRoute._addFileChildren(StoreRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   AdminRouteRoute: AdminRouteRouteWithChildren,
-  StoreIndexRoute: StoreIndexRoute,
+  StoreRoute: StoreRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

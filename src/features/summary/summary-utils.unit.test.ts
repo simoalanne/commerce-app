@@ -4,7 +4,6 @@ import {
   getSummaryWindowBounds,
   normalizeRevenueByDay,
   startOfDay,
-  toCoverage,
 } from "@/features/summary/summary-utils.ts";
 
 describe("summary.utils", () => {
@@ -56,24 +55,6 @@ describe("summary.utils", () => {
     });
   });
 
-  describe("toCoverage", () => {
-    it("returns zero percent when outOf is zero", () => {
-      expect(toCoverage(0, 0)).toStrictEqual({
-        percentage: 0,
-        completed: 0,
-        outOf: 0,
-      });
-    });
-
-    it("calculates percentage from completed and outOf", () => {
-      expect(toCoverage(3, 4)).toStrictEqual({
-        percentage: 75,
-        completed: 3,
-        outOf: 4,
-      });
-    });
-  });
-
   describe("normalizeRevenueByDay", () => {
     it("normalizes revenue and order counts into numbers", () => {
       const result = normalizeRevenueByDay([
@@ -108,11 +89,6 @@ describe("summary.utils", () => {
         },
         activeProducts: 8,
         customers: 12,
-        localizationRow: {
-          out_of: 10,
-          completed_all_locales: 4,
-          completed_by_locale: { en: 9 },
-        },
       });
 
       expect(result).toStrictEqual({
@@ -128,12 +104,6 @@ describe("summary.utils", () => {
         },
         chart: {
           revenueByDay: [{ date: "2026-04-13", revenueCents: 12550, orders: 5 }],
-        },
-        localizationCoverage: {
-          overall: { percentage: 40, completed: 4, outOf: 10 },
-          byLocale: {
-            en: { percentage: 90, completed: 9, outOf: 10 },
-          },
         },
       });
     });
@@ -151,11 +121,6 @@ describe("summary.utils", () => {
         },
         activeProducts: 0,
         customers: 0,
-        localizationRow: {
-          out_of: 0,
-          completed_all_locales: 0,
-          completed_by_locale: null,
-        },
       });
 
       expect(result.kpis).toStrictEqual({
@@ -168,12 +133,6 @@ describe("summary.utils", () => {
       });
       expect(result.chart).toStrictEqual({
         revenueByDay: [],
-      });
-      expect(result.localizationCoverage).toStrictEqual({
-        overall: { percentage: 0, completed: 0, outOf: 0 },
-        byLocale: {
-          en: { percentage: 0, completed: 0, outOf: 0 },
-        },
       });
     });
   });

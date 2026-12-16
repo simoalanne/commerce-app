@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/admin/_app/images")({
-  component: () => <p className="px-6">TODO: port</p>,
-});
+import { ImagesPage } from "@/features/catalog/admin/images-page.tsx";
+
+export const Route = createFileRoute("/admin/_app/images")({ component: ImagesPage });

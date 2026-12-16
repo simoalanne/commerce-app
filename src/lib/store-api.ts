@@ -14,7 +14,7 @@ const createStoreClient = createIsomorphicFn()
 
 /** The store's API: HTTP in the browser, a function call while rendering on the server. */
 export const storeClient = createStoreClient();
-export const storeApi = createTanstackQueryUtils(storeClient);
+export const storeApi = createTanstackQueryUtils(storeClient, { prefix: ["store"] });
 
 type Responses = InferClientResponse<typeof storeClient>;
 

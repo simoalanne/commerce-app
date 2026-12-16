@@ -41,6 +41,7 @@ const scenarios = [
 
 const renderPage = (signed: string, orderId: number, amount: string) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <meta name="robots" content="noindex"><title>Test payment</title>
 <style>
 body{font-family:system-ui,sans-serif;line-height:1.5;max-width:32rem;margin:3rem auto;padding:0 1rem;color:#171717}

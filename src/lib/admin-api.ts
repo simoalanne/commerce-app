@@ -24,4 +24,5 @@ const adminClient = createClient(getAdminContract(), {
   interceptors: [signInAgain],
 });
 
-export const adminApi = createTanstackQueryUtils(adminClient);
+// Prefixed, because the store has routes of the same names.
+export const adminApi = createTanstackQueryUtils(adminClient, { prefix: ["admin"] });

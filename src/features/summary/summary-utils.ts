@@ -1,5 +1,3 @@
-import { supportedLocales } from "@/lib/locales.ts";
-
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const startOfDay = (date: Date) =>
@@ -29,12 +27,6 @@ export const getDeltaPercent = (current: NumericLike, previous: NumericLike) => 
   return ((currentNumber - previousNumber) / previousNumber) * 100;
 };
 
-export const toCoverage = (completed: number, outOf: number) => ({
-  percentage: outOf === 0 ? 0 : (completed / outOf) * 100,
-  completed,
-  outOf,
-});
-
 type ChartItem = {
   date: string;
   revenueCents: number | string;
@@ -56,27 +48,18 @@ export type OrderQueryRow = {
   chart: ChartItem[];
 };
 
-export type LocalizationCoverageRow = {
-  out_of: number;
-  completed_all_locales: number;
-  // Null when there is nothing to localize.
-  completed_by_locale: Record<string, number> | null;
-};
-
 export const buildSummaryResponse = ({
   now,
   days,
   orderRow,
   activeProducts,
   customers,
-  localizationRow,
 }: {
   now: Date;
   days: number;
   orderRow: OrderQueryRow;
   activeProducts: number;
   customers: number;
-  localizationRow: LocalizationCoverageRow;
 }) => {
   const currentRevenue = orderRow.current_revenue;
   const currentPaidOrders = orderRow.current_paid_orders;
@@ -95,15 +78,6 @@ export const buildSummaryResponse = ({
     },
     chart: {
       revenueByDay: normalizeRevenueByDay(orderRow.chart),
-    },
-    localizationCoverage: {
-      overall: toCoverage(localizationRow.completed_all_locales, localizationRow.out_of),
-      byLocale: Object.fromEntries(
-        supportedLocales.map((locale) => [
-          locale,
-          toCoverage(localizationRow.completed_by_locale?.[locale] ?? 0, localizationRow.out_of),
-        ]),
-      ),
     },
   };
 };

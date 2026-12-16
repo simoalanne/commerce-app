@@ -1,7 +1,6 @@
-import { Link } from "@tanstack/react-router";
 import { SearchXIcon } from "lucide-react";
 
-import { Button } from "@/components/shadcn/button";
+import { ButtonLink } from "@/components/button-link.tsx";
 import {
   Empty,
   EmptyContent,
@@ -22,9 +21,9 @@ export function NotFoundState() {
         <EmptyDescription>The address may be wrong, or the page is gone.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline" nativeButton={false} render={<Link to="/" />}>
+        <ButtonLink variant="outline" to="/">
           Go to the front page
-        </Button>
+        </ButtonLink>
       </EmptyContent>
     </Empty>
   );

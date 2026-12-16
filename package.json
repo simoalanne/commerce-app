@@ -11,14 +11,14 @@
     "setup": "bun scripts/setup.ts",
     "seed": "bun scripts/seed.ts",
     "grant-admin": "bun scripts/grant-admin.ts",
-    "db:push": "drizzle-kit push",
+    "db:push": "bun scripts/db-push.ts",
     "check": "oxfmt --check && oxlint && bun run typecheck && knip && bun run test",
     "fix": "oxfmt && oxlint --fix",
     "typecheck": "tsc",
     "test": "bun --bun vitest run",
     "test:unit": "bun --bun vitest run --project unit",
     "test:integration": "bun --bun vitest run --project integration",
-    "test:e2e": "playwright test"
+    "test:e2e": "bun --bun playwright test"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^3.0.106",

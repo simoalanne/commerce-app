@@ -9,12 +9,14 @@ import { storeApi } from "@/lib/store-api.ts";
 import globalStyles from "../globals.css?url";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: async ({ context: { queryClient } }) => {
+  // In the context, so that every page's loader and `head` can use them.
+  beforeLoad: async ({ context: { queryClient } }) => {
     const { body: settings } = await queryClient.ensureQueryData(
       storeApi.settings.get.queryOptions({ staleTime: Infinity }),
     );
     return { settings };
   },
+  loader: ({ context: { settings } }) => ({ settings }),
   head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },

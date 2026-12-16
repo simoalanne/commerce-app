@@ -28,7 +28,7 @@ export function EntityFormDialog({
 }: EntityFormDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className={cn("max-h-[85vh] overflow-y-auto sm:max-w-2xl", contentClassName)}>
+      <DialogContent className={cn("max-h-5/6 overflow-y-auto sm:max-w-2xl", contentClassName)}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {description ? <DialogDescription>{description}</DialogDescription> : null}

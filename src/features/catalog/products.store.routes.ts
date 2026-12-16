@@ -19,7 +19,7 @@ import { activeStorefrontProductWhere } from "./storefront-visibility.ts";
 
 const productWith = {
   vendor: { columns: { name: true } },
-  category: { columns: { id: true, name: true } },
+  category: { columns: { id: true, name: true, slug: true } },
   tags: {
     orderBy: { tagId: "asc" },
     columns: {},
@@ -120,6 +120,23 @@ export const productsRoutes = {
         context.locale,
       ),
     ),
+
+  // The cart knows only SKUs. Products that are gone are left out.
+  getBySkus: storeRoute
+    .get("/products/by-sku")
+    .meta({ access: "PUBLIC" })
+    .query(z.object({ skus: z.array(z.string()).max(100) }))
+    .handler(async ({ query, context }) => {
+      const products = await context.db.query.product.findMany({
+        where: activeStorefrontProductWhere({ skus: query.skus }),
+        with: { ...productWith, images: FIRST_LINKED_IMAGE_SELECT },
+      });
+
+      return resolveLocalizedFields(
+        products.map((product) => toProductSummary(context.storage, product, undefined)),
+        context.locale,
+      );
+    }),
 
   list: storeRoute
     .get("/products")

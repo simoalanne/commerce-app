@@ -1,4 +1,5 @@
 import type { Env } from "@/server/env.ts";
+import { logger } from "@/server/logger.ts";
 
 import { createPaytrailProvider } from "./paytrail.ts";
 import { createStripeProvider } from "./stripe.ts";
@@ -48,6 +49,12 @@ export type PaymentProviders = Partial<Record<PaymentProviderName, PaymentProvid
 /** The enabled providers; checkout offers only these. */
 export const createPaymentProviders = (env: Env): PaymentProviders => {
   const enabled = new Set(env.PAYMENT_PROVIDERS);
+  // Paytrail accepts only https return addresses, so it cannot be used from
+  // http://localhost.
+  if (enabled.has("PAYTRAIL") && !env.PUBLIC_URL.startsWith("https:")) {
+    enabled.delete("PAYTRAIL");
+    logger.info("Paytrail is not offered: it needs a PUBLIC_URL with https");
+  }
 
   return {
     ...(enabled.has("PAYTRAIL")

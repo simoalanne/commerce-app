@@ -22,6 +22,7 @@ export const settingsRoutes = {
         contactPhone: settings.contactPhone,
         currency: settings.currency,
         vatRate: settings.vatRate,
+        pendingOrderExpiryMinutes: settings.pendingOrderExpiryMinutes,
         publicUrl: env.PUBLIC_URL,
         demoMode: env.DEMO_MODE,
       };

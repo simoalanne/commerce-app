@@ -8,6 +8,10 @@ import type { RelevantOrder } from "@/features/orders/relevant-orders.ts";
 import type { StoreSettings } from "@/features/settings/settings.ts";
 
 pdfMake.addFonts(robotoFonts);
+// Documents contain customers' text, so nothing in them may load other files.
+const fontPaths = JSON.stringify(robotoFonts);
+pdfMake.setUrlAccessPolicy(() => false);
+pdfMake.setLocalAccessPolicy((path) => fontPaths.includes(JSON.stringify(path)));
 
 export { pdfMake };
 

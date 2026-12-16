@@ -22,7 +22,7 @@ declare module "@better-rest/server" {
   }
 }
 
-export const baseRoute = route
+const baseRoute = route
   .$context<AppContext>()
   .error(Unauthorized)
   .error(Forbidden)

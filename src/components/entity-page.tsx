@@ -49,7 +49,7 @@ export type EntityDialogContentProps<TDetail> = {
   onSuccess?: () => void;
 };
 
-type DialogContentComponent<TDetail> = (props: EntityDialogContentProps<TDetail>) => ReactElement;
+type DialogContentComponent<TDetail> = (props: EntityDialogContentProps<TDetail>) => ReactNode;
 
 type EntityPageActions = Partial<{
   create: boolean;
@@ -64,10 +64,11 @@ type EntityPageRowClickHelpers<TRow> = {
 type EntityPageProps<TRow extends { id: number }, TDetail> = {
   /** e.g. `queryUtils.x.getAll.queryOptions({ select: (r) => r.body })` */
   list: SuspenseOptions<TRow[]>;
-  detail: (id: number) => SuspenseOptions<TDetail>;
+  /** With `DialogContent`, what a row opens. Leave both out for a plain list. */
+  detail?: (id: number) => SuspenseOptions<TDetail>;
   /** Without it, rows can't be deleted. */
   remove?: DeleteOptions;
-  DialogContent: DialogContentComponent<TDetail>;
+  DialogContent?: DialogContentComponent<TDetail>;
   columns: (helpers: {
     edit?: (row: TRow) => void;
     delete?: (row: TRow) => void;
@@ -129,8 +130,8 @@ export function EntityPage<TRow extends { id: number }, TDetail>({
   const queryClient = useQueryClient();
   const { data: rowData } = useSuspenseQuery(list);
   const resolvedActions = {
-    create: actions?.create ?? true,
-    edit: actions?.edit ?? true,
+    create: (actions?.create ?? true) && DialogContent !== undefined,
+    edit: (actions?.edit ?? true) && detail !== undefined,
     delete: (actions?.delete ?? true) && remove !== undefined,
   };
 
@@ -228,7 +229,7 @@ export function EntityPage<TRow extends { id: number }, TDetail>({
   ];
 
   const handleSuccess = async () => {
-    if (state.mode === "edit") {
+    if (state.mode === "edit" && detail) {
       const { queryKey } = detail(state.id);
       await queryClient.cancelQueries({ queryKey });
       queryClient.removeQueries({ queryKey });
@@ -320,26 +321,28 @@ export function EntityPage<TRow extends { id: number }, TDetail>({
         initialSorting={initialSorting}
         renderToolbar={renderEntityToolbar}
       />
-      <EntityFormDialog
-        open={formOpen}
-        onOpenChange={close}
-        title={
-          state.mode === "create"
-            ? `Create ${labels.singular.toLowerCase()}`
-            : (rowDialogTitle ?? `Edit ${labels.singular.toLowerCase()}`)
-        }
-        contentClassName={dialogContentClassName}
-      >
-        {editId ? (
-          <DialogContentLoader
-            detail={detail(editId)}
-            dialogContent={DialogContent}
-            onSuccess={handleSuccess}
-          />
-        ) : (
-          <DialogContent onSuccess={handleSuccess} />
-        )}
-      </EntityFormDialog>
+      {DialogContent ? (
+        <EntityFormDialog
+          open={formOpen}
+          onOpenChange={close}
+          title={
+            state.mode === "create"
+              ? `Create ${labels.singular.toLowerCase()}`
+              : (rowDialogTitle ?? `Edit ${labels.singular.toLowerCase()}`)
+          }
+          contentClassName={dialogContentClassName}
+        >
+          {editId && detail ? (
+            <DialogContentLoader
+              detail={detail(editId)}
+              dialogContent={DialogContent}
+              onSuccess={handleSuccess}
+            />
+          ) : (
+            <DialogContent onSuccess={handleSuccess} />
+          )}
+        </EntityFormDialog>
+      ) : null}
       {resolvedActions.delete && remove && (
         <DeleteEntityDialog
           remove={remove}

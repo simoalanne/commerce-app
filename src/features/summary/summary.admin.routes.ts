@@ -4,20 +4,15 @@ import * as z from "zod";
 import {
   buildSummaryResponse,
   getSummaryWindowBounds,
-  type LocalizationCoverageRow,
   type OrderQueryRow,
 } from "@/features/summary/summary-utils.ts";
-import { supportedLocales } from "@/lib/locales.ts";
 import { adminRoute } from "@/server/base.ts";
 import type { Db } from "@/server/db/client.ts";
 import {
-  categoryTable,
   customerAccountTable,
   orderTable,
   type OrderStatus,
   productTable,
-  tagTable,
-  vendorTable,
 } from "@/server/db/schema.ts";
 
 const PAID_REVENUE_STATUSES: OrderStatus[] = ["PAID", "SHIPPED"];
@@ -117,53 +112,6 @@ const queryActiveProductCountRows = async (db: Db) =>
 
 const queryCustomerCountRows = async (db: Db) => await db.$count(customerAccountTable);
 
-const queryLocalizationCoverageRows = async (db: Db) =>
-  (
-    await db.execute<LocalizationCoverageRow>(sql`
-		WITH fields AS (
-			SELECT name::jsonb AS content FROM ${categoryTable}
-			UNION ALL
-			SELECT name::jsonb FROM ${productTable}
-			UNION ALL
-			SELECT headline::jsonb FROM ${productTable}
-			UNION ALL
-			SELECT full_description::jsonb FROM ${productTable}
-			UNION ALL
-			SELECT name::jsonb FROM ${tagTable}
-			UNION ALL
-			SELECT slogan::jsonb FROM ${vendorTable}
-			UNION ALL
-			SELECT story::jsonb FROM ${vendorTable}
-			UNION ALL
-			SELECT tags::jsonb FROM ${vendorTable}
-		),
-		localizable AS (
-			SELECT row_number() OVER () AS field_id, content FROM fields
-		),
-		marked AS (
-			SELECT
-				field_id,
-				locale,
-				CASE
-					WHEN jsonb_typeof(content->locale) = 'string' THEN btrim(content->>locale) <> ''
-					WHEN jsonb_typeof(content->locale) = 'array' THEN jsonb_array_length(content->locale) > 0
-					ELSE false
-				END AS ok
-			FROM localizable CROSS JOIN unnest(${sql.param([...supportedLocales])}::text[]) AS locales(locale)
-		),
-		by_locale AS (
-			SELECT locale, COUNT(*) FILTER (WHERE ok)::int AS completed FROM marked GROUP BY locale
-		),
-		by_field AS (
-			SELECT bool_and(ok) AS all_ok FROM marked GROUP BY field_id
-		)
-		SELECT
-			(SELECT COUNT(*)::int FROM localizable) AS out_of,
-			(SELECT COUNT(*) FILTER (WHERE all_ok)::int FROM by_field) AS completed_all_locales,
-			(SELECT jsonb_object_agg(locale, completed) FROM by_locale) AS completed_by_locale
-	`)
-  ).rows;
-
 export const summaryRoutes = {
   get: adminRoute
     .get("/summary")
@@ -177,7 +125,7 @@ export const summaryRoutes = {
       const now = new Date();
       const { currentStart, previousStart } = getSummaryWindowBounds(now, days);
 
-      const [orderRows, activeProducts, customers, localizationRows] = await Promise.all([
+      const [orderRows, activeProducts, customers] = await Promise.all([
         queryOrderSummaryRows(context.db, {
           now,
           currentStart,
@@ -185,7 +133,6 @@ export const summaryRoutes = {
         }),
         queryActiveProductCountRows(context.db),
         queryCustomerCountRows(context.db),
-        queryLocalizationCoverageRows(context.db),
       ]);
 
       return buildSummaryResponse({
@@ -194,7 +141,6 @@ export const summaryRoutes = {
         orderRow: orderRows[0],
         activeProducts,
         customers,
-        localizationRow: localizationRows[0],
       });
     }),
 };

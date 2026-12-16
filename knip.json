@@ -1,14 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
-    "src/router.tsx",
-    "src/server.ts",
     "src/routes/**/*.tsx",
-    "serve.ts",
     "scripts/*.ts",
     "src/server/testing/{global-setup,integration-setup,silence-logger}.ts"
   ],
   "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts", "e2e/**/*.ts", "*.ts"],
-  "ignore": ["apps/**", "src/components/shadcn/**", "src/hooks/use-mobile.ts", "src/lib/utils.ts"],
-  "ignoreDependencies": ["shadcn", "tailwindcss", "tw-animate-css"]
+  "ignoreDependencies": ["@fontsource-variable/geist", "shadcn", "tailwindcss", "tw-animate-css"]
 }
