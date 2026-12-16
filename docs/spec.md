@@ -92,14 +92,14 @@ Everything else is ported at the API, database and admin level only. The README 
 
 ### What is deleted
 
-| What | Why |
-| --- | --- |
-| pnpm workspaces, `@acme/shared` as a package, generated contracts | There is one package |
-| Storefront cache tags, their jobs, the internal API key | They exist for Next.js caching |
-| Clerk, the `AuthProvider` interface, user syncing | Replaced by Better Auth |
-| Bearer tokens in the browser, CORS | One origin, so session cookies work |
-| `claimToken`, order capability JWTs, token exchange routes | Replaced by one cookie, see Checkout |
-| Locale routing and next-intl's Next.js parts | `use-intl` covers the rest |
+| What                                                              | Why                                  |
+| ----------------------------------------------------------------- | ------------------------------------ |
+| pnpm workspaces, `@acme/shared` as a package, generated contracts | There is one package                 |
+| Storefront cache tags, their jobs, the internal API key           | They exist for Next.js caching       |
+| Clerk, the `AuthProvider` interface, user syncing                 | Replaced by Better Auth              |
+| Bearer tokens in the browser, CORS                                | One origin, so session cookies work  |
+| `claimToken`, order capability JWTs, token exchange routes        | Replaced by one cookie, see Checkout |
+| Locale routing and next-intl's Next.js parts                      | `use-intl` covers the rest           |
 
 ## Features
 
@@ -133,32 +133,32 @@ Use what shadcn/ui ships before writing anything. Check its components, blocks a
 
 **Which component for what**
 
-| Need | Use |
-| --- | --- |
-| Forms | `field` with the existing React Hook Form and Zod |
-| Tables | `table` with the existing TanStack Table code |
-| Admin shell | `sidebar`, `breadcrumb` |
-| Cart, filters on mobile | `sheet` |
-| Confirmations | `alert-dialog` |
-| Searchable selects | `combobox` |
-| Notifications | `toast`, the Base UI one, replacing Sonner |
-| Loading, empty, progress | `skeleton`, `empty`, `spinner` |
-| Rendered markdown | shadcn's typeset, replacing the typography plugin |
-| Chat | See Shopping assistant |
+| Need                     | Use                                               |
+| ------------------------ | ------------------------------------------------- |
+| Forms                    | `field` with the existing React Hook Form and Zod |
+| Tables                   | `table` with the existing TanStack Table code     |
+| Admin shell              | `sidebar`, `breadcrumb`                           |
+| Cart, filters on mobile  | `sheet`                                           |
+| Confirmations            | `alert-dialog`                                    |
+| Searchable selects       | `combobox`                                        |
+| Notifications            | `toast`, the Base UI one, replacing Sonner        |
+| Loading, empty, progress | `skeleton`, `empty`, `spinner`                    |
+| Rendered markdown        | shadcn's typeset, replacing the typography plugin |
+| Chat                     | See Shopping assistant                            |
 
 The dashboard's components are on Radix. Add the Base UI versions with the CLI and update their usage, mainly `asChild` to `render`. The skill covers this migration. `data-table`, `entity-page`, `entity-select` and `copy-button` are our own, so they move to `src/components/`.
 
 **Store pages**
 
-| Page | Content | Built from |
-| --- | --- | --- |
-| `/` | Featured products, categories | `card`, `item` |
-| `/products` | Grid, search, category filter, sorting. All of it lives in the URL. | `card`, `input-group`, `native-select`, `pagination` |
-| `/products/$slug` | Images, price, stock, quantity, description, reviews | `carousel`, `badge`, `button-group` |
-| Cart | Opens from the header on every page | `sheet`, `item` |
-| `/checkout` | Contact, address, promotion code, payment method, summary on one page | `field`, `radio-group`, `card` |
-| `/orders/$id` | Status, updated while payment is pending, items, PDF | `card`, `badge` |
-| `/legal/$key` | One legal document | typeset |
+| Page              | Content                                                               | Built from                                           |
+| ----------------- | --------------------------------------------------------------------- | ---------------------------------------------------- |
+| `/`               | Featured products, categories                                         | `card`, `item`                                       |
+| `/products`       | Grid, search, category filter, sorting. All of it lives in the URL.   | `card`, `input-group`, `native-select`, `pagination` |
+| `/products/$slug` | Images, price, stock, quantity, description, reviews                  | `carousel`, `badge`, `button-group`                  |
+| Cart              | Opens from the header on every page                                   | `sheet`, `item`                                      |
+| `/checkout`       | Contact, address, promotion code, payment method, summary on one page | `field`, `radio-group`, `card`                       |
+| `/orders/$id`     | Status, updated while payment is pending, items, PDF                  | `card`, `badge`                                      |
+| `/legal/$key`     | One legal document                                                    | typeset                                              |
 
 - `ProductCard` is one component, used by the store pages and the assistant.
 - The cart keeps its cookie and existing logic.
@@ -206,11 +206,11 @@ One job: help a visitor find products and fill the cart.
 
 **Tools**
 
-| Tool | Runs | Source |
-| --- | --- | --- |
-| Search products | Server | Route marked `.meta({ tool: true })` |
-| Read a product | Server | Same |
-| List categories | Server | Same |
+| Tool                                 | Runs    | Source                                                       |
+| ------------------------------------ | ------- | ------------------------------------------------------------ |
+| Search products                      | Server  | Route marked `.meta({ tool: true })`                         |
+| Read a product                       | Server  | Same                                                         |
+| List categories                      | Server  | Same                                                         |
 | `add_to_cart` (product ID, quantity) | Browser | Defined beside the assistant route, without a server handler |
 
 - `createToolsFromRoutes` makes the server tools, filtered to the marked routes. better-rest documents the mapping to AI SDK tools. Names, descriptions and arguments come from the routes, so there are no second definitions.
@@ -262,28 +262,28 @@ Each phase ends with a green `bun check`, a working app and a commit. Old code s
 
 **1. Walking skeleton**
 Single package, Start, better-rest, the shadcn setup, database, pg-boss, seed, one product list page and one product page. `bun check` and CI.
-*Ends when:* the production build serves the pages, and a job enqueued by a route runs.
-*Prove early:* workers are not duplicated when dev reloads the server, macros resolve the import aliases, and visitor addresses are correct behind a proxy, with the number of proxies configurable.
+_Ends when:_ the production build serves the pages, and a job enqueued by a route runs.
+_Prove early:_ workers are not duplicated when dev reloads the server, macros resolve the import aliases, and visitor addresses are correct behind a proxy, with the number of proxies configurable.
 
 **2. Commerce core**
 Port the schema, all customer and admin routes, jobs and tests. Add the settings row and make the fixes above. Use neutral names in fallbacks, examples and test data. Until phase 4, admin routes reject everyone, and tests provide the admin.
-*Ends when:* integration tests cover paid, canceled, duplicate, late, mismatched payment and two buyers competing for the last item.
+_Ends when:_ integration tests cover paid, canceled, duplicate, late, mismatched payment and two buyers competing for the last item.
 
 **3. Storefront**
 The connected store pages, cart, checkout, test payment page, metadata and sitemap, plus the browser test. Delete `apps/online-store`.
-*Ends when:* a guest can buy something in the production build. This is the first version worth sharing.
+_Ends when:_ a guest can buy something in the production build. This is the first version worth sharing.
 
 **4. Admin**
 Better Auth for admins, the dashboard pages, and the settings page. Delete the rest of `apps/` and `packages/`.
-*Ends when:* a fresh clone can be set up, signed in to and used to refund an order.
+_Ends when:_ a fresh clone can be set up, signed in to and used to refund an order.
 
 **5. Assistant and MCP**
 Tool metadata, the assistant, its limits, `/mcp`.
-*Ends when:* the assistant can find a product and put it in the cart, and a test proves it cannot reach unmarked routes.
+_Ends when:_ the assistant can find a product and put it in the cart, and a test proves it cannot reach unmarked routes.
 
 **6. Launch**
 Demo mode and scheduled reset, product images, README with screenshots, trade-off doc, final pass over the docs.
-*Ends when:* everything under "Done when" is true.
+_Ends when:_ everything under "Done when" is true.
 
 Porting what already works comes before new features. If something has to wait, it is new features the demo works without, moved to Later in this order: `/mcp`, the branding page, the assistant. The shop, payments and admin are not cut.
 

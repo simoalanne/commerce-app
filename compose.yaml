@@ -1,4 +1,4 @@
-# The local development database on 5432, the backend's default DATABASE_URL.
+# The local development database on 5432, the app's default DATABASE_URL.
 # Integration tests start their own.
 name: acme
 

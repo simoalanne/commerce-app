@@ -198,3 +198,10 @@ package-lock.json
 .unlighthouse
 
 .playwright-mcp/
+
+# Objects of the local filesystem storage
+.local/
+
+# Playwright
+test-results/
+playwright-report/

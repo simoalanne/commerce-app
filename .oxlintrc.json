@@ -9,25 +9,41 @@
     "promise",
     "node",
     "react",
-    "jsx-a11y"
+    "jsx-a11y",
+    "vitest"
   ],
   "options": {
     "typeAware": true,
-    "reportUnusedDisableDirectives": "warn"
+    "reportUnusedDisableDirectives": "warn",
+    "denyWarnings": true
   },
   "env": {
     "builtin": true,
     "browser": true,
     "node": true
   },
-  "ignorePatterns": ["**/generated/**", "**/*.d.ts"],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "vitest/require-mock-type-parameters": "off"
+  },
+  "ignorePatterns": [
+    "apps/**",
+    "dist/**",
+    ".claude/**",
+    "src/components/shadcn/**",
+    "src/hooks/use-mobile.ts",
+    "src/routeTree.gen.ts"
+  ],
   "overrides": [
     {
-      "files": ["apps/online-store/**"],
-      "plugins": ["nextjs"]
+      "files": ["src/server/email/**"],
+      "rules": {
+        "jsx-a11y/control-has-associated-label": "off"
+      }
     },
     {
-      "files": ["**/*.test.ts", "**/tests/**"],
+      "files": ["**/*.test.ts", "**/*.test.tsx", "src/server/testing/**"],
       "rules": {
         "typescript/no-floating-promises": "off"
       }

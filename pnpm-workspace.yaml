@@ -1,9 +1,0 @@
-packages:
-  - "packages/*"
-  - "apps/*"
-allowBuilds:
-  "@parcel/watcher": false
-  "@swc/core": false
-  esbuild: false
-  lefthook: true
-minimumReleaseAge: 0

@@ -15,11 +15,11 @@ Checkout sets a signed, httpOnly cookie that lets the buyer's browser read that 
 
 ## Links
 
-| Link | Scope | Lifetime |
-| --- | --- | --- |
-| Confirmation email | read | 30 days |
-| Review invitation | review | 30 days |
-| "Find my order" email | read | 24 hours |
+| Link                  | Scope  | Lifetime |
+| --------------------- | ------ | -------- |
+| Confirmation email    | read   | 30 days  |
+| Review invitation     | review | 30 days  |
+| "Find my order" email | read   | 24 hours |
 
 Links go only to the order's email address, never to payment providers or outgoing webhooks.
 

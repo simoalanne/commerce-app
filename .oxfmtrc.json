@@ -1,16 +1,18 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "sortImports": true,
-  "ignorePatterns": ["pnpm-lock.yaml"],
-  "overrides": [
-    {
-      "files": ["apps/dashboard/**"],
-      "options": {
-        "sortTailwindcss": {
-          "stylesheet": "./apps/dashboard/src/index.css",
-          "functions": ["cn", "cva"]
-        }
-      }
-    }
+  "sortTailwindcss": {
+    "stylesheet": "./src/globals.css",
+    "functions": ["cn", "cva"]
+  },
+  "ignorePatterns": [
+    "apps/**",
+    "dist/**",
+    ".claude/**",
+    "src/components/shadcn/**",
+    "src/hooks/use-mobile.ts",
+    "src/lib/utils.ts",
+    "src/routeTree.gen.ts",
+    "skills-lock.json"
   ]
 }

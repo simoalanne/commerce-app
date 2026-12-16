@@ -14,16 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: lts/*
-          cache: pnpm
-      # The backend's scripts, including the postinstall contract extraction, run on Bun.
       - uses: oven-sh/setup-bun@v2
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-      - run: pnpm --filter dashboard build
-      - run: pnpm test:unit
-      # Starts its own Postgres container through Docker on the runner.
-      - run: pnpm test:integration
+      - run: bun install --frozen-lockfile
+      # Formatting, lint, types, unused code and tests. The integration tests
+      # start their own Postgres through Docker on the runner.
+      - run: bun check
+      - run: bun run build
