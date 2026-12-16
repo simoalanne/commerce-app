@@ -7,5 +7,5 @@
     "src/server/testing/{global-setup,integration-setup,silence-logger}.ts"
   ],
   "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts", "e2e/**/*.ts", "*.ts"],
-  "ignoreDependencies": ["@fontsource-variable/geist", "shadcn", "tailwindcss", "tw-animate-css"]
+  "ignoreDependencies": ["@fontsource-variable/*", "shadcn", "tailwindcss", "tw-animate-css"]
 }

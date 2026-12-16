@@ -14,12 +14,26 @@ export const Route = createFileRoute("/_store/products/$slug")({
       .catch((error: unknown) => {
         throw error instanceof RouteError && error.status === 404 ? notFound() : error;
       });
-    const { body: reviews } = await queryClient.ensureQueryData(
-      storeApi.reviews.getByProduct.queryOptions({
-        request: { params: { productId: product.id } },
-      }),
-    );
-    return { product, reviews };
+    const [reviews, sameCategory] = await Promise.all([
+      queryClient.ensureQueryData(
+        storeApi.reviews.getByProduct.queryOptions({
+          request: { params: { productId: product.id } },
+        }),
+      ),
+      product.category
+        ? queryClient.ensureQueryData(
+            storeApi.products.list.queryOptions({
+              request: { query: { categories: [product.category.id] } },
+            }),
+          )
+        : undefined,
+    ]);
+
+    return {
+      product,
+      reviews: reviews.body,
+      related: sameCategory?.body.items.filter(({ id }) => id !== product.id) ?? [],
+    };
   },
   head: ({ match, loaderData }) => {
     const { settings } = match.context;

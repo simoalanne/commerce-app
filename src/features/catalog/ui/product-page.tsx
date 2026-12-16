@@ -1,8 +1,11 @@
 import type { InferClientResponse } from "@better-rest/core";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { ChevronDownIcon } from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { useTranslations } from "use-intl";
 
+import { CardCarousel } from "@/components/card-carousel.tsx";
 import { Markdown } from "@/components/markdown.tsx";
 import { Badge } from "@/components/shadcn/badge";
 import {
@@ -14,7 +17,13 @@ import {
   BreadcrumbSeparator,
 } from "@/components/shadcn/breadcrumb";
 import { Button } from "@/components/shadcn/button";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/shadcn/collapsible";
 import { toast } from "@/components/shadcn/toast";
+import { StoreSection } from "@/components/store-section.tsx";
 import { useCartSheet } from "@/features/cart/cart-sheet.tsx";
 import { getMaxQuantity } from "@/features/cart/cart.ts";
 import { QuantityInput } from "@/features/cart/quantity-input.tsx";
@@ -23,8 +32,14 @@ import { ProductReviews } from "@/features/reviews/ui/product-reviews.tsx";
 import { Rating } from "@/features/reviews/ui/rating.tsx";
 import { useSettings } from "@/features/settings/use-settings.ts";
 import { formatMoney } from "@/lib/money.ts";
-import type { ProductDetail, storeClient } from "@/lib/store-api.ts";
+import {
+  type ProductDetail,
+  type ProductSummary,
+  storeApi,
+  type storeClient,
+} from "@/lib/store-api.ts";
 
+import { ProductCard } from "./product-card.tsx";
 import { ProductImages } from "./product-images.tsx";
 
 type Reviews = InferClientResponse<typeof storeClient.reviews.getByProduct>["body"];
@@ -32,13 +47,22 @@ type Reviews = InferClientResponse<typeof storeClient.reviews.getByProduct>["bod
 /** Below this the remaining stock is worth telling. */
 const LOW_STOCK = 5;
 
-export function ProductPage({ product, reviews }: { product: ProductDetail; reviews: Reviews }) {
+export function ProductPage({
+  product,
+  reviews,
+  related,
+}: {
+  product: ProductDetail;
+  reviews: Reviews;
+  /** Others from the same category. */
+  related: ProductSummary[];
+}) {
   const t = useTranslations("product");
   const tProducts = useTranslations("products");
   const { currency, vatRate } = useSettings();
 
   return (
-    <div className="flex flex-col gap-12">
+    <div className="flex flex-col gap-24">
       <div className="flex flex-col gap-6">
         <Breadcrumb>
           <BreadcrumbList>
@@ -64,16 +88,22 @@ export function ProductPage({ product, reviews }: { product: ProductDetail; revi
           </BreadcrumbList>
         </Breadcrumb>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
+        <div className="grid gap-10 md:grid-cols-2 lg:gap-20">
           <ProductImages name={product.name} imageUrls={product.imageUrls} />
 
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-2">
-              <p className="text-sm text-muted-foreground">
+          <div className="flex flex-col gap-8 md:sticky md:top-24 md:self-start">
+            <div className="flex flex-col gap-3">
+              <Link
+                to="/vendors/$slug"
+                params={{ slug: product.vendorSlug }}
+                className="w-fit text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              >
                 {t("soldBy", { vendor: product.vendorName })}
-              </p>
-              <h1 className="text-3xl font-semibold tracking-tight text-balance">{product.name}</h1>
-              <p className="text-lg text-muted-foreground">{product.headline}</p>
+              </Link>
+              <h1 className="text-4xl font-semibold tracking-tight text-balance lg:text-5xl">
+                {product.name}
+              </h1>
+              <p className="text-lg text-pretty text-muted-foreground">{product.headline}</p>
               {product.reviewCount > 0 ? (
                 <a href="#reviews" className="w-fit">
                   <Rating value={product.avgRating} count={product.reviewCount} />
@@ -82,7 +112,7 @@ export function ProductPage({ product, reviews }: { product: ProductDetail; revi
             </div>
 
             <div>
-              <p className="text-2xl font-semibold tabular-nums">
+              <p className="text-3xl font-semibold tabular-nums">
                 {formatMoney(product.priceCents, currency)}
               </p>
               <p className="text-sm text-muted-foreground">{t("includesVat", { rate: vatRate })}</p>
@@ -90,16 +120,89 @@ export function ProductPage({ product, reviews }: { product: ProductDetail; revi
 
             <BuyBox key={product.id} product={product} />
 
-            <section className="flex flex-col gap-2 border-t pt-6">
-              <h2 className="font-semibold">{t("description")}</h2>
-              <Markdown>{product.fullDescription}</Markdown>
-            </section>
+            <div className="border-y">
+              <Details title={t("description")} defaultOpen>
+                <Markdown>{product.fullDescription}</Markdown>
+              </Details>
+              <Details title={t("delivery")}>
+                <p className="leading-relaxed">
+                  {t.rich("deliveryText", {
+                    returns: (text) => (
+                      <Link
+                        to="/legal/$slug"
+                        params={{ slug: "returns-and-cancellation" }}
+                        className="underline underline-offset-4"
+                      >
+                        {text}
+                      </Link>
+                    ),
+                  })}
+                </p>
+              </Details>
+            </div>
+
+            <PaymentMethods />
           </div>
         </div>
       </div>
 
+      {related.length > 0 && product.category ? (
+        <StoreSection title={t("related", { category: product.category.name })}>
+          <CardCarousel
+            label={t("related", { category: product.category.name })}
+            items={related}
+            renderItem={(item) => <ProductCard product={item} />}
+          />
+        </StoreSection>
+      ) : null}
+
       <ProductReviews reviews={reviews} />
     </div>
+  );
+}
+
+function Details({
+  title,
+  defaultOpen = false,
+  children,
+}: {
+  title: string;
+  defaultOpen?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <Collapsible defaultOpen={defaultOpen} className="border-b last:border-b-0">
+      <CollapsibleTrigger className="group flex w-full items-center justify-between gap-4 rounded-md py-4 text-left font-heading font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        {title}
+        <ChevronDownIcon
+          className="size-5 transition-transform group-aria-expanded:rotate-180"
+          aria-hidden
+        />
+      </CollapsibleTrigger>
+      <CollapsibleContent className="pb-6">{children}</CollapsibleContent>
+    </Collapsible>
+  );
+}
+
+/** Logos of the payment provider's methods. Read in the browser, as the page is fine without. */
+function PaymentMethods() {
+  const t = useTranslations("product");
+  const { data: methods = [] } = useQuery(
+    storeApi.checkout.getPaymentMethods.queryOptions({
+      staleTime: Infinity,
+      select: ({ body }) => body.paytrailMethods,
+    }),
+  );
+  if (methods.length === 0) return null;
+
+  return (
+    <ul aria-label={t("paymentMethods")} className="flex flex-wrap gap-2">
+      {methods.map(({ id, name, imageUrl }) => (
+        <li key={id} className="rounded-md border bg-white px-2 py-1">
+          <img src={imageUrl} alt={name} loading="lazy" className="h-6 w-10 object-contain" />
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -129,7 +232,7 @@ function BuyBox({ product }: { product: ProductDetail }) {
       {product.isOutOfStock ? null : (
         <div className="flex flex-wrap gap-3">
           <QuantityInput value={quantity} max={maxQuantity} onChange={setQuantity} />
-          <Button className="flex-1 sm:max-w-64" onClick={buy}>
+          <Button className="h-12 flex-1 text-base shadow-soft" onClick={buy}>
             {t("addToCart")}
           </Button>
         </div>

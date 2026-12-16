@@ -8,7 +8,7 @@ import {
   CarouselPrevious,
 } from "@/components/shadcn/carousel";
 
-const imageClassName = "aspect-square w-full rounded-2xl border bg-muted object-cover";
+const imageClassName = "aspect-4/5 w-full rounded-3xl bg-muted object-cover";
 
 export function ProductImages({ name, imageUrls }: { name: string; imageUrls: string[] }) {
   const t = useTranslations("product");

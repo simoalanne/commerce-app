@@ -8,22 +8,25 @@ export function QuantityInput({
   value,
   min = 1,
   max,
-  size = "icon",
+  size = "lg",
   onChange,
 }: {
   value: number;
   min?: number;
   max: number;
-  size?: "icon" | "icon-sm";
+  /** Large is for the product page, beside a large button. */
+  size?: "lg" | "sm";
   onChange: (value: number) => void;
 }) {
   const t = useTranslations("product");
+  const buttonSize = size === "lg" ? "size-12" : "size-7";
 
   return (
     <ButtonGroup aria-label={t("quantity")}>
       <Button
         variant="outline"
-        size={size}
+        size="icon"
+        className={buttonSize}
         aria-label={t("decreaseQuantity")}
         disabled={value <= min}
         onClick={() => onChange(value - 1)}
@@ -35,7 +38,8 @@ export function QuantityInput({
       </ButtonGroupText>
       <Button
         variant="outline"
-        size={size}
+        size="icon"
+        className={buttonSize}
         aria-label={t("increaseQuantity")}
         disabled={value >= max}
         onClick={() => onChange(value + 1)}

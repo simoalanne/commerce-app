@@ -19,6 +19,8 @@ import { Route as StoreLegalSlugRouteImport } from './routes/_store/legal.$slug'
 import { Route as StoreOrdersOrderIdRouteImport } from './routes/_store/orders.$orderId'
 import { Route as StoreProductsIndexRouteImport } from './routes/_store/products.index'
 import { Route as StoreProductsSlugRouteImport } from './routes/_store/products.$slug'
+import { Route as StoreVendorsIndexRouteImport } from './routes/_store/vendors.index'
+import { Route as StoreVendorsSlugRouteImport } from './routes/_store/vendors.$slug'
 import { Route as AdminAppIndexRouteImport } from './routes/admin/_app/index'
 import { Route as AdminAppActionLogRouteImport } from './routes/admin/_app/action-log'
 import { Route as AdminAppAdminsRouteImport } from './routes/admin/_app/admins'
@@ -81,6 +83,16 @@ const StoreProductsIndexRoute = StoreProductsIndexRouteImport.update({
 const StoreProductsSlugRoute = StoreProductsSlugRouteImport.update({
   id: '/products/$slug',
   path: '/products/$slug',
+  getParentRoute: () => StoreRoute,
+} as any)
+const StoreVendorsIndexRoute = StoreVendorsIndexRouteImport.update({
+  id: '/vendors/',
+  path: '/vendors/',
+  getParentRoute: () => StoreRoute,
+} as any)
+const StoreVendorsSlugRoute = StoreVendorsSlugRouteImport.update({
+  id: '/vendors/$slug',
+  path: '/vendors/$slug',
   getParentRoute: () => StoreRoute,
 } as any)
 const AdminAppIndexRoute = AdminAppIndexRouteImport.update({
@@ -169,6 +181,7 @@ export interface FileRoutesByFullPath {
   '/legal/$slug': typeof StoreLegalSlugRoute
   '/orders/$orderId': typeof StoreOrdersOrderIdRoute
   '/products/$slug': typeof StoreProductsSlugRoute
+  '/vendors/$slug': typeof StoreVendorsSlugRoute
   '/admin/action-log': typeof AdminAppActionLogRoute
   '/admin/admins': typeof AdminAppAdminsRoute
   '/admin/categories': typeof AdminAppCategoriesRoute
@@ -181,6 +194,7 @@ export interface FileRoutesByFullPath {
   '/admin/vendors': typeof AdminAppVendorsRoute
   '/admin/webhooks': typeof AdminAppWebhooksRoute
   '/products/': typeof StoreProductsIndexRoute
+  '/vendors/': typeof StoreVendorsIndexRoute
   '/admin/': typeof AdminAppIndexRoute
   '/admin/customers/contact-submissions': typeof AdminAppCustomersContactSubmissionsRoute
   '/admin/customers/reviews': typeof AdminAppCustomersReviewsRoute
@@ -194,6 +208,7 @@ export interface FileRoutesByTo {
   '/legal/$slug': typeof StoreLegalSlugRoute
   '/orders/$orderId': typeof StoreOrdersOrderIdRoute
   '/products/$slug': typeof StoreProductsSlugRoute
+  '/vendors/$slug': typeof StoreVendorsSlugRoute
   '/admin/action-log': typeof AdminAppActionLogRoute
   '/admin/admins': typeof AdminAppAdminsRoute
   '/admin/categories': typeof AdminAppCategoriesRoute
@@ -206,6 +221,7 @@ export interface FileRoutesByTo {
   '/admin/vendors': typeof AdminAppVendorsRoute
   '/admin/webhooks': typeof AdminAppWebhooksRoute
   '/products': typeof StoreProductsIndexRoute
+  '/vendors': typeof StoreVendorsIndexRoute
   '/admin/customers/contact-submissions': typeof AdminAppCustomersContactSubmissionsRoute
   '/admin/customers/reviews': typeof AdminAppCustomersReviewsRoute
   '/admin/customers': typeof AdminAppCustomersIndexRoute
@@ -221,6 +237,7 @@ export interface FileRoutesById {
   '/_store/legal/$slug': typeof StoreLegalSlugRoute
   '/_store/orders/$orderId': typeof StoreOrdersOrderIdRoute
   '/_store/products/$slug': typeof StoreProductsSlugRoute
+  '/_store/vendors/$slug': typeof StoreVendorsSlugRoute
   '/admin/_app/action-log': typeof AdminAppActionLogRoute
   '/admin/_app/admins': typeof AdminAppAdminsRoute
   '/admin/_app/categories': typeof AdminAppCategoriesRoute
@@ -233,6 +250,7 @@ export interface FileRoutesById {
   '/admin/_app/vendors': typeof AdminAppVendorsRoute
   '/admin/_app/webhooks': typeof AdminAppWebhooksRoute
   '/_store/products/': typeof StoreProductsIndexRoute
+  '/_store/vendors/': typeof StoreVendorsIndexRoute
   '/admin/_app/': typeof AdminAppIndexRoute
   '/admin/_app/customers/contact-submissions': typeof AdminAppCustomersContactSubmissionsRoute
   '/admin/_app/customers/reviews': typeof AdminAppCustomersReviewsRoute
@@ -248,6 +266,7 @@ export interface FileRouteTypes {
     | '/legal/$slug'
     | '/orders/$orderId'
     | '/products/$slug'
+    | '/vendors/$slug'
     | '/admin/action-log'
     | '/admin/admins'
     | '/admin/categories'
@@ -260,6 +279,7 @@ export interface FileRouteTypes {
     | '/admin/vendors'
     | '/admin/webhooks'
     | '/products/'
+    | '/vendors/'
     | '/admin/'
     | '/admin/customers/contact-submissions'
     | '/admin/customers/reviews'
@@ -273,6 +293,7 @@ export interface FileRouteTypes {
     | '/legal/$slug'
     | '/orders/$orderId'
     | '/products/$slug'
+    | '/vendors/$slug'
     | '/admin/action-log'
     | '/admin/admins'
     | '/admin/categories'
@@ -285,6 +306,7 @@ export interface FileRouteTypes {
     | '/admin/vendors'
     | '/admin/webhooks'
     | '/products'
+    | '/vendors'
     | '/admin/customers/contact-submissions'
     | '/admin/customers/reviews'
     | '/admin/customers'
@@ -299,6 +321,7 @@ export interface FileRouteTypes {
     | '/_store/legal/$slug'
     | '/_store/orders/$orderId'
     | '/_store/products/$slug'
+    | '/_store/vendors/$slug'
     | '/admin/_app/action-log'
     | '/admin/_app/admins'
     | '/admin/_app/categories'
@@ -311,6 +334,7 @@ export interface FileRouteTypes {
     | '/admin/_app/vendors'
     | '/admin/_app/webhooks'
     | '/_store/products/'
+    | '/_store/vendors/'
     | '/admin/_app/'
     | '/admin/_app/customers/contact-submissions'
     | '/admin/_app/customers/reviews'
@@ -392,6 +416,20 @@ declare module '@tanstack/react-router' {
       path: '/products/$slug'
       fullPath: '/products/$slug'
       preLoaderRoute: typeof StoreProductsSlugRouteImport
+      parentRoute: typeof StoreRoute
+    }
+    '/_store/vendors/': {
+      id: '/_store/vendors/'
+      path: '/vendors'
+      fullPath: '/vendors/'
+      preLoaderRoute: typeof StoreVendorsIndexRouteImport
+      parentRoute: typeof StoreRoute
+    }
+    '/_store/vendors/$slug': {
+      id: '/_store/vendors/$slug'
+      path: '/vendors/$slug'
+      fullPath: '/vendors/$slug'
+      preLoaderRoute: typeof StoreVendorsSlugRouteImport
       parentRoute: typeof StoreRoute
     }
     '/admin/_app/': {
@@ -563,7 +601,9 @@ interface StoreRouteChildren {
   StoreLegalSlugRoute: typeof StoreLegalSlugRoute
   StoreOrdersOrderIdRoute: typeof StoreOrdersOrderIdRoute
   StoreProductsSlugRoute: typeof StoreProductsSlugRoute
+  StoreVendorsSlugRoute: typeof StoreVendorsSlugRoute
   StoreProductsIndexRoute: typeof StoreProductsIndexRoute
+  StoreVendorsIndexRoute: typeof StoreVendorsIndexRoute
 }
 
 const StoreRouteChildren: StoreRouteChildren = {
@@ -572,7 +612,9 @@ const StoreRouteChildren: StoreRouteChildren = {
   StoreLegalSlugRoute: StoreLegalSlugRoute,
   StoreOrdersOrderIdRoute: StoreOrdersOrderIdRoute,
   StoreProductsSlugRoute: StoreProductsSlugRoute,
+  StoreVendorsSlugRoute: StoreVendorsSlugRoute,
   StoreProductsIndexRoute: StoreProductsIndexRoute,
+  StoreVendorsIndexRoute: StoreVendorsIndexRoute,
 }
 
 const StoreRouteWithChildren = StoreRoute._addFileChildren(StoreRouteChildren)

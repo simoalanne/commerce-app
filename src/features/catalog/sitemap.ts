@@ -1,11 +1,14 @@
 import type { AppDeps } from "@/server/context.ts";
 import { localize } from "@/server/localized-fields.ts";
 
-import { activeStorefrontProductWhere } from "./storefront-visibility.ts";
+import {
+  activeStorefrontProductWhere,
+  activeStorefrontVendorWhere,
+} from "./storefront-visibility.ts";
 
 const escapeXml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 
-/** The pages search engines should know: home, the product list and every product. */
+/** The pages search engines should know: home, the lists, every product and every vendor. */
 export const serveSitemap = async ({ db, env }: Pick<AppDeps, "db" | "env">) => {
   const products = await db.query.product.findMany({
     where: activeStorefrontProductWhere(),
@@ -13,9 +16,20 @@ export const serveSitemap = async ({ db, env }: Pick<AppDeps, "db" | "env">) => 
     orderBy: { id: "asc" },
   });
 
+  const vendors = await db.query.vendor.findMany({
+    where: activeStorefrontVendorWhere(),
+    columns: { slug: true, updatedAt: true },
+    orderBy: { id: "asc" },
+  });
+
   const pages: { path: string; updatedAt?: string }[] = [
     { path: "/" },
     { path: "/products" },
+    { path: "/vendors" },
+    ...vendors.map(({ slug, updatedAt }) => ({
+      path: `/vendors/${encodeURIComponent(slug)}`,
+      updatedAt,
+    })),
     ...products.map(({ slug, updatedAt }) => ({
       path: `/products/${encodeURIComponent(localize(slug, "en") ?? "")}`,
       updatedAt,

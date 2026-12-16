@@ -36,7 +36,8 @@ Built with [better-rest](https://better-rest.vercel.app/llms.txt), the only sour
 - Keep feature logic out of route files.
 - Use what shadcn/ui ships before writing a component. Add components with its CLI.
 - `src/components/shadcn/` is written only by the CLI: no hand edits, excluded from lint and format. A component that needs real changes moves to `src/components/`.
-- Style only with the tokens in `globals.css`: no default Tailwind palette, no arbitrary values.
+- Style only with the tokens in `globals.css`: no default Tailwind palette, no arbitrary values. The store and the admin share every color. The store's own fonts, corners and hero are in the `[data-theme="store"]` block.
+- A store page that starts with a full-width hero sets `staticData: { hasHero: true }` and its own margins.
 - Store UI strings live in `en.json` and are read through `use-intl`. Form validation messages and the admin are plain English in code.
 - Do not name a file `src/client.ts`: Start treats it as the browser entry.
 

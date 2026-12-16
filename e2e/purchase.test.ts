@@ -8,9 +8,9 @@ test("a guest buys a product, and an admin refunds it", async ({ page, browser }
 
   // Find a product by searching.
   await page.goto("/");
-  await page.getByRole("searchbox", { name: "Search products" }).fill("honey");
-  await page.keyboard.press("Enter");
-  await page.getByRole("link", { name: "Wildflower Honey" }).click();
+  await page.getByRole("button", { name: "Search products" }).click();
+  await page.getByRole("combobox", { name: "Search the store" }).fill("honey");
+  await page.getByRole("option", { name: "Wildflower Honey" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Wildflower Honey" })).toBeVisible();
 
   // Put two in the cart.

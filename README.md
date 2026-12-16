@@ -2,7 +2,7 @@
 
 A general commerce core (catalog, cart, checkout, orders, refunds, admin) with a public demo store, built on contracts and data it owns. `Acme` is a placeholder name.
 
-![The store's product list](docs/images/store.png)
+![The store's landing page](docs/images/store.png)
 
 ## Why It Exists
 
@@ -85,7 +85,7 @@ These work in the API, the database and, where it applies, the admin, but the st
 
 - Customer accounts, with addresses, favorites, saved carts, order history and data export
 - Review submission and review invitations
-- Vendor pages and the contact form
+- The contact form
 - Stripe. Payments and webhooks exist, refunds do not
 
 What may come next is in [docs/later.md](docs/later.md).

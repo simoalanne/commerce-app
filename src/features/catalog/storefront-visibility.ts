@@ -6,8 +6,6 @@ type ProductScopeInput = {
   productId?: number | null;
   productIds?: number[];
   skus?: string[];
-  categoryId?: number | null;
-  vendorId?: number | null;
 };
 
 export const activeStorefrontVendorWhere = ({ vendorId }: { vendorId?: number | null } = {}) => ({
@@ -19,15 +17,12 @@ export const activeStorefrontProductWhere = ({
   productId,
   productIds,
   skus,
-  categoryId,
-  vendorId,
 }: ProductScopeInput = {}) => ({
   storefrontVisibility: "ACTIVE" as const,
   ...(productId != null ? { id: productId } : {}),
   ...(productIds ? { id: { in: productIds } } : {}),
   ...(skus ? { sku: { in: skus } } : {}),
-  ...(categoryId != null ? { categoryId } : {}),
-  vendor: activeStorefrontVendorWhere({ vendorId }),
+  vendor: activeStorefrontVendorWhere(),
 });
 
 /** The same rule for core queries that join product and vendor. */

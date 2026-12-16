@@ -32,6 +32,7 @@ import {
   products,
   promotionCodes,
   reviews,
+  vendorReviews,
   vendors,
 } from "./catalog-data.ts";
 import { createProductImage } from "./product-image.ts";
@@ -262,7 +263,9 @@ const insertContent = async (tx: Db, catalog: InsertedProducts) => {
   for (const [index, review] of reviews.entries()) {
     const product = catalog.find(({ name }) => name.en === review.product);
     if (!product) throw new Error(`Unknown product ${review.product}`);
-    const createdAt = new Date(Date.now() - (index * 5 + 2) * DAY_MS).toISOString();
+    // Out of order, so that the latest ones are about different products.
+    const age = ((index * 3) % reviews.length) * 5 + 2;
+    const createdAt = new Date(Date.now() - age * DAY_MS).toISOString();
 
     await tx.insert(reviewTable).values({
       kind: "PRODUCT",
@@ -272,6 +275,25 @@ const insertContent = async (tx: Db, catalog: InsertedProducts) => {
       isVerified: true,
       // One waits for an admin's decision.
       status: index === reviews.length - 1 ? "PENDING" : "APPROVED",
+      rating: review.rating,
+      comment: review.comment,
+      createdAt,
+      updatedAt: createdAt,
+    });
+  }
+
+  for (const [index, review] of vendorReviews.entries()) {
+    const vendorId = catalog.find(({ vendorName }) => vendorName === review.vendor)?.vendorId;
+    if (!vendorId) throw new Error(`Unknown vendor ${review.vendor}`);
+    const createdAt = new Date(Date.now() - (index * 9 + 4) * DAY_MS).toISOString();
+
+    await tx.insert(reviewTable).values({
+      kind: "VENDOR",
+      vendorId,
+      reviewerName: review.name,
+      showReviewerName: true,
+      isVerified: true,
+      status: "APPROVED",
       rating: review.rating,
       comment: review.comment,
       createdAt,

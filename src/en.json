@@ -1,15 +1,16 @@
 {
   "header": {
     "mainNavigation": "Main navigation",
-    "openMenu": "Open menu",
     "home": "Home",
     "products": "Products",
     "searchLabel": "Search products",
-    "searchPlaceholder": "Search products",
-    "openCart": "{count, plural, =0 {Open cart, empty} one {Open cart, 1 item} other {Open cart, # items}}"
+    "openCart": "{count, plural, =0 {Open cart, empty} one {Open cart, 1 item} other {Open cart, # items}}",
+    "vendors": "Makers"
   },
   "footer": {
-    "navigation": "Footer navigation",
+    "shop": "Shop",
+    "allProducts": "All products",
+    "vendors": "Our makers",
     "information": "Information",
     "contact": "Contact",
     "businessId": "Business ID {id}",
@@ -26,21 +27,29 @@
     "order": "Order not found",
     "orderHint": "An order can be opened only in the browser it was made with.",
     "document": "Document not found",
-    "toProducts": "Browse products"
+    "toProducts": "Browse products",
+    "vendor": "This maker is not here",
+    "toVendors": "See all makers"
   },
   "home": {
-    "startShopping": "Browse products",
+    "heroDescription": "Small batches, made with care by people who put their name on them.",
+    "startShopping": "Start shopping",
+    "meetVendors": "Meet the makers",
     "featured": "Featured products",
-    "categories": "Categories",
+    "categories": "Shop by category",
     "seeAll": "See all",
-    "productCount": "{count, plural, one {# product} other {# products}}"
+    "productCount": "{count, plural, one {# product} other {# products}}",
+    "vendorEyebrow": "Behind the products",
+    "vendorLink": "See what they make",
+    "reviews": "What customers say",
+    "reviewsSummary": "{rating} out of 5 from {count, plural, one {# review} other {# reviews}}",
+    "closingTitle": "Find something you will keep using",
+    "closingLink": "Browse all products"
   },
   "products": {
     "title": "Products",
     "searchResults": "Results for “{query}”",
     "resultsCount": "{count, plural, one {# product} other {# products}}",
-    "category": "Category",
-    "allCategories": "All categories",
     "sort": "Sort",
     "sortDefault": "Newest first",
     "sortBestMatch": "Best match",
@@ -48,12 +57,25 @@
     "sortPriceAsc": "Lowest price first",
     "sortPriceDesc": "Highest price first",
     "emptyTitle": "No products found",
-    "emptyDescription": "Try other words, or look in all categories.",
+    "emptyDescription": "Try other words or fewer filters.",
     "clearFilters": "Clear filters",
     "pages": "Pages",
     "previousPage": "Previous",
     "nextPage": "Next",
-    "page": "Page {page}"
+    "page": "Page {page}",
+    "sortRating": "Best rated first",
+    "filters": "Filters",
+    "filtersCount": "Filters ({count})",
+    "showResults": "Show {count, plural, one {# product} other {# products}}",
+    "categories": "Categories",
+    "vendors": "Makers",
+    "price": "Price",
+    "minPrice": "Lowest price",
+    "maxPrice": "Highest price",
+    "from": "From",
+    "to": "To",
+    "availability": "Availability",
+    "inStockOnly": "In stock only"
   },
   "product": {
     "addToCart": "Add to cart",
@@ -70,7 +92,14 @@
     "description": "About this product",
     "imageOf": "{name}, image {index}",
     "previousImage": "Previous image",
-    "nextImage": "Next image"
+    "nextImage": "Next image",
+    "quickAdd": "Add {name} to cart",
+    "related": "More from {category}",
+    "delivery": "Delivery and returns",
+    "deliveryText": "Orders are packed by hand and handed over for delivery soon after the payment. You get an email when yours is on its way. Returns are described in the <returns>returns policy</returns>.",
+    "paymentMethods": "Ways to pay",
+    "previous": "Previous",
+    "next": "Next"
   },
   "reviews": {
     "title": "Customer reviews",
@@ -223,5 +252,25 @@
       "unexpected": "The assistant could not answer."
     },
     "retry": "Try again"
+  },
+  "search": {
+    "title": "Search the store",
+    "description": "Finds products, categories and makers",
+    "placeholder": "What are you looking for?",
+    "showAll": "Show all results for “{query}”",
+    "suggestions": "Suggestions",
+    "products": "Products",
+    "categories": "Categories",
+    "vendors": "Makers",
+    "empty": "Nothing matches “{query}”"
+  },
+  "vendors": {
+    "title": "Our makers",
+    "description": "The people behind everything in the store.",
+    "story": "The story",
+    "products": "Made by {name}",
+    "seeAll": "See all",
+    "reviews": "What customers say about {name}",
+    "noProducts": "Nothing for sale right now."
   }
 }

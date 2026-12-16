@@ -133,7 +133,7 @@ function CartSheetContent({ close }: { close: () => void }) {
                   <ItemActions>
                     {product ? (
                       <QuantityInput
-                        size="icon-sm"
+                        size="sm"
                         value={quantity}
                         max={maxQuantity}
                         onChange={(next) => setCartQuantity(product, next)}
@@ -157,7 +157,7 @@ function CartSheetContent({ close }: { close: () => void }) {
               <span>{t("subtotal")}</span>
               <span className="tabular-nums">{formatMoney(subtotalCents, currency)}</span>
             </div>
-            <ButtonLink size="lg" to="/checkout" onClick={close}>
+            <ButtonLink className="h-12 text-base" to="/checkout" onClick={close}>
               {t("checkout")}
             </ButtonLink>
           </SheetFooter>

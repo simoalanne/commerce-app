@@ -355,6 +355,38 @@ export const reviews: { product: string; name: string | null; rating: number; co
     },
   ];
 
+export const vendorReviews: {
+  vendor: (typeof vendors)[number]["name"];
+  name: string;
+  rating: number;
+  comment: string;
+}[] = [
+  {
+    vendor: "Northwind Goods",
+    name: "Priya",
+    rating: 5,
+    comment: "Everything arrived well packed, with a handwritten note about the harvest.",
+  },
+  {
+    vendor: "Harbor & Co",
+    name: "Jonas",
+    rating: 5,
+    comment: "You can taste that somebody cares. The second order was roasted that same week.",
+  },
+  {
+    vendor: "Harbor & Co",
+    name: "Elena",
+    rating: 4,
+    comment: "Lovely candles and quick answers to my questions.",
+  },
+  {
+    vendor: "Fern & Field",
+    name: "Oscar",
+    rating: 5,
+    comment: "They fixed a spoon I had cracked myself. Who does that?",
+  },
+];
+
 export const promotionCodes = [
   { code: "WELCOME10", discountType: "PERCENT", discountValue: 10 },
   {

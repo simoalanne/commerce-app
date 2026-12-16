@@ -1,5 +1,11 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import {
+  createRootRouteWithContext,
+  HeadContent,
+  Outlet,
+  Scripts,
+  useRouterState,
+} from "@tanstack/react-router";
 
 import { Toaster } from "@/components/shadcn/toast";
 import { TooltipProvider } from "@/components/shadcn/tooltip";
@@ -34,8 +40,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootDocument() {
+  const isAdmin = useRouterState({
+    select: ({ location }) => /^\/admin(\/|$)/.test(location.pathname),
+  });
+
   return (
-    <html lang="en">
+    <html lang="en" data-theme={isAdmin ? "admin" : "store"}>
       <head>
         <HeadContent />
       </head>

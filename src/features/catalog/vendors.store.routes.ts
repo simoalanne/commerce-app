@@ -8,17 +8,13 @@ import { storeRoute } from "@/server/base.ts";
 import { resolveLocalizedFields } from "@/server/localized-fields.ts";
 
 export const vendorsRoutes = {
-  getById: storeRoute
-    .get("/vendors/:id")
+  getBySlug: storeRoute
+    .get("/vendors/by-slug/:slug")
     .meta({ access: "PUBLIC" })
-    .params(
-      z.object({
-        id: z.coerce.number<number>(),
-      }),
-    )
+    .params(z.object({ slug: z.string().min(1).max(255) }))
     .handler(async ({ params, context }) => {
       const vendor = await context.db.query.vendor.findFirst({
-        where: activeStorefrontVendorWhere({ vendorId: params.id }),
+        where: { ...activeStorefrontVendorWhere(), slug: params.slug },
         with: {
           images: FIRST_LINKED_IMAGE_SELECT,
         },
@@ -70,6 +66,7 @@ export const vendorsRoutes = {
           id: vendor.id,
           slug: vendor.slug,
           name: vendor.name,
+          slogan: vendor.slogan,
           isFeatured: vendor.isFeatured,
           imageUrl: getFirstLinkedImageUrl(context.storage, vendor.images),
           tags: vendor.tags,
